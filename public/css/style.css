@@ -1,0 +1,1095 @@
+/* ===== ШРИФТЫ ===== */
+@font-face {
+    font-family: 'Griffy';
+    src: url('../fonts/Griffy-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'PenguinAttack';
+    src: url('../fonts/penguinattackcyrillic.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'MRHoneybeeg';
+    src: url('../fonts/mr_honeybeeg.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'LostForlorn';
+    src: url('../fonts/Lost....ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Remains';
+    src: url('../fonts/remains.otf') format('opentype');
+}
+
+/* ===== БАЗА ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    color: #FBE3A2;
+    background: url('../images/bg/stars-bg.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0; /* убирает стандартные отступы браузера по краям */
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+    width: 100%;
+    background-color: #2B3F5F;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(43, 63, 95, 0.2),
+        rgba(3, 28, 51, 0.2)
+    );
+}
+
+.logo {
+    height: 65px; /* подбери под свой SVG соцсетей */
+    width: auto;
+}
+
+.profile-icon img {
+    height: 58px; /* подбери под свой SVG соцсетей */
+    width: auto;
+    align-items: center;
+    font-size: 0px;
+    padding-top: 8px;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px;
+}
+
+.tagline {
+    font-family: 'Griffy';
+    padding-left: 30px;
+    font-size: 20px;
+}
+
+.header-nav {
+    justify-content: center;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    padding-right: 10px;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: #F8E3A2;
+    font-family: 'Remains';
+    font-size: 30px;
+    padding: 0;
+
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+    width: 100%;
+    background-color: #2B3F5F;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(42, 102, 158, 0.2), /* #2A669E с 20% прозрачности - верх */ rgba(3, 28, 51, 0.2) /* #031C33 с 20% прозрачности - низ */
+    );
+    padding: 0;
+}
+
+/* ===== FOOTER INNER ===== */
+.footer-inner {
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* --- Левая колонка --- */
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 30px 10px 30px;
+}
+
+.footer-left-social {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+}
+
+.footer-left-social p {
+    font-size: 26px;
+    padding-left: 20px;
+}
+
+.footer-logo img {
+    height: 80px; /* подбери под свой логотип */
+    width: auto;
+}
+
+.footer-tagline {
+    font-family: 'Remains(RUS BY LYAJKA)';
+    font-size: 20px;
+    color: #FBE3A2;
+    margin: 0;
+}
+
+.footer-socials img {
+    height: 44px; /* подбери под свой SVG соцсетей */
+    width: auto;
+}
+
+/* --- Правая колонка --- */
+.footer-right {
+    padding: 20px 30px 10px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.footer-link {
+    font-family: 'Griffy', sans-serif;
+    font-size: 18px;
+    color: #FBE3A2;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding-bottom: 5px;
+}
+
+.footer-link:hover {
+    color: #E9C46D;
+}
+
+.footer-payments img {
+    height: 60px;
+    width: auto;
+    padding-right: 30px;
+}
+
+.footer-copy {
+    font-family: 'Griffy', sans-serif;
+    font-size: 16px;
+    color: #FBE3A2;
+    margin: 0;
+}
+
+/* ===== MAIN ===== */
+.site-main {
+    width: 1200px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    background-color: #2B3F5F;
+    flex-grow: 1;
+}
+
+/* ===== HERO ===== */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 750px;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 180px 5% 60px;
+}
+
+.hero-wrapt {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Выравнивает .hero-arrow по центру под .hero-content */
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('../images/bg/main-hero.jpg') no-repeat center center;
+    background-size: cover;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(42, 102, 158, 0.5); /* #2A669E, 50% прозрачности */
+    padding: 20px 25px;
+    max-width: 420px;
+    border-radius: 16px;
+}
+
+.hero-content p {
+    align-items: stretch;
+    max-width: 100%; /* текст займёт всю ширину родителя */
+}
+
+.hero-title {
+    font-family: 'MRHoneybeeg';
+    font-weight: normal;
+    font-size: 53px;
+    letter-spacing: -4%;
+    padding: 0;
+    margin-bottom: 0;
+    text-align: justify;
+}
+
+.hero-subtitle {
+    font-family: 'LostForlorn';
+    font-size: 18px;
+    font-weight: normal;
+    margin-top: -25px; /* залезает на title сверху */
+    margin-bottom: 0px;
+    letter-spacing: 4%;
+    text-align: justify;
+    padding-left: 15px;
+}
+
+.hero-text {
+    font-family: 'LostForlorn';
+    font-weight: inherit;
+    font-size: 28px;
+    line-height: 1.0;
+    text-align: justify;
+    padding: 30px 15px 0px 15px;
+    letter-spacing: 0%;
+}
+
+.hero-btn {
+    font-family: 'LostForlorn';
+    font-weight: normal;
+    text-decoration: none;
+    color: #F8E3A2;
+    text-align: center;
+    display: block;
+    margin: 0 auto;
+    font-size: 24px;
+    padding-top: 50px;
+}
+
+.hero-arrow {
+    position: relative;
+    z-index: 2;
+    padding: 10px;
+    max-width: 480px;
+    margin-top: 10px; /* Отступ стрелки вниз от синей плашки */
+
+}
+
+/* ===== СЕКЦИЯ ОБО МНЕ ===== */
+.about-section {
+    padding: 60px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* --- Основная карточка --- */
+.about-card {
+    background-color: #F8E3A2;
+    color: #142E46;
+    padding: 20px 30px;
+    border-radius: 10px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-title {
+    font-family: 'PenguinAttack';
+    font-size: 42px;
+    text-align: start;
+    color: #142E46;
+    font-weight: normal;
+}
+
+.about-text p {
+    font-family: 'PenguinAttack';
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- Сетка навыков (3 колонки) --- */
+.about-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.skill-card {
+    background-color: #F8E3A2;
+    color: #142E46;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.skill-title {
+    font-family: 'PenguinAttack';
+    font-weight: normal;
+    font-size: 32px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #142E46;
+    padding-bottom: 10px;
+    width: 100%;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skill-list li {
+    font-family: 'PenguinAttack';
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.skill-content p {
+    font-family: 'PenguinAttack';
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.skill-content .highlight {
+    margin-top: 15px;
+    font-size: 17px;
+}
+
+/* ===== СЕКЦИЯ МОИ РАБОТЫ ===== */
+.portfolio-section {
+    padding: 60px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.portfolio-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 36px;
+    color: #142E46;
+    background-color: #F8E3A2;
+    padding: 10px 60px;
+    border-radius: 10px;
+    margin: 0;
+}
+
+/* --- Контейнер для сетки + кнопки --- */
+.portfolio-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* кнопка прижата к правому краю */
+    gap: 10px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+.portfolio-card {
+    display: block;
+    border: 5px solid #F8E3A2;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+    position: relative;
+}
+
+.portfolio-card img {
+    width: 100%;
+    aspect-ratio: 279.65 / 336;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    transition: filter 0.2s ease;
+}
+
+.portfolio-card:hover img {
+    filter: brightness(0.7);
+}
+
+.portfolio-card:active img {
+    filter: brightness(0.6);
+}
+
+/* Кнопка в магазин */
+.portfolio-shop-btn {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 24px;
+    color: #142E46;
+    background-color: #F8E3A2;
+    padding: 2px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.portfolio-shop-btn:hover {
+    background-color: #E9C46D;
+}
+
+/* ===== ЛАЙТБОКС (оверлей для работ) ===== */
+.lightbox {
+    display: none; /* скрыт по умолчанию */
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(20, 20, 20, 0.92); /* тёмный фон */
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox-img {
+    max-width: 80%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #F8E3A2;
+    font-size: 60px;
+    cursor: pointer;
+    padding: 20px;
+    transition: color 0.2s, transform 0.2s;
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+}
+
+.lightbox-arrow:hover {
+    color: #E9C46D;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev {
+    left: 60px;
+}
+
+.lightbox-next {
+    right: 60px;
+}
+
+/* ===== СЕКЦИЯ СОТРУДНИЧЕСТВО ===== */
+.contact-section {
+    padding: 50px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    width: 100%;
+    padding: 0 50px;
+}
+
+.contact-info {
+    background-color: #F8E3A2;
+    padding: 50px;
+    border-radius: 12px;
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Выравнивание по центру */
+    text-align: center; /* Текст по центру */
+}
+
+.contact-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 36px;
+    color: #142E46;
+    margin-bottom: 15px;
+}
+
+.contact-subtitle {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 22px;
+    color: #142E46;
+    margin-bottom: 30px;
+}
+
+.contact-btn-open {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 22px;
+    color: #142E46;
+    background: transparent;
+    border: 2px solid #142E46;
+    padding: 12px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Кнопка "Свяжитесь со мной" при наведении/нажатии */
+.contact-btn-open:hover,
+.contact-btn-open:active {
+    background-color: #E9C46D;
+    color: #142E46;
+    border-color: #142E46;
+}
+
+.contact-photo img {
+    max-width: 350px;
+    aspect-ratio: 279.65 / 336;
+    width: 100%;
+    border-radius: 20px;
+    border: 8px solid #F8E3A2;
+}
+
+/* ===== МОДАЛЬНОЕ ОКНО КОНТАКТОВ ===== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(10, 15, 25, 0.95);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #F8E3A2;
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #142E46;
+    cursor: pointer;
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ===== МОДАЛЬНОЕ ОКНО КОНТАКТОВ ===== */
+.contact-form input,
+.contact-form textarea {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 18px;
+    padding: 15px;
+    border: 2px solid #142E46;
+    border-radius: 8px;
+    background: transparent; /* Прозрачный фон по умолчанию */
+    color: #142E46; /* Цвет вводимого текста */
+    outline: none;
+    transition: background-color 0.2s ease;
+}
+
+
+/* Фон поля меняется ТОЛЬКО при фокусе (когда печатаешь) */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    background-color: #FBF0CF;
+}
+
+/* Плейсхолдер всегда одного цвета */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #5A6C88;
+}
+
+.submit-btn {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 22px;
+    color: #142E46;
+    background-color: transparent;
+    border: 2px solid #142E46;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s ease;
+}
+
+/* Кнопка "Отправить сообщение" при наведении/нажатии */
+.submit-btn:hover,
+.submit-btn:active {
+    background-color: #E9C46D;
+    color: #142E46;
+    border-color: #142E46;
+}
+
+/* --- Адаптив для Обо мне для портфолиодля контактов--- */
+@media (max-width: 900px) {
+    .contact-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-info {
+        max-width: 100%;
+    }
+
+    .contact-photo img {
+        max-width: 280px;
+    }
+
+    .about-skills-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .portfolio-bottom {
+        align-items: center; /* на планшетах кнопка по центру */
+    }
+}
+
+@media (max-width: 500px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== СТРАНИЦА ОБО МНЕ ===== */
+.about-page {
+    padding: 60px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* --- Карточка с текстом --- */
+.about-bio-card {
+    background-color: #F8E3A2;
+    color: #142E46;
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.about-bio-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 36px;
+    color: #142E46;
+    text-align: start;
+    margin-bottom: 20px;
+}
+
+.about-bio-text p {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 22px;
+    line-height: 1.7;
+    color: #142E46;
+    margin-bottom: 5px;
+    text-align: justify;
+}
+
+.about-bio-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- Сетка документов --- */
+.about-docs-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.about-doc-card {
+    background-color: #F8E3A2;
+    color: #142E46;
+    padding: 30px 40px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 500px;
+}
+
+.about-doc-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 28px;
+    color: #142E46;
+    text-align: center;
+    margin: 0;
+}
+
+.about-doc-link {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
+
+.about-doc-img {
+    width: 100%;
+    aspect-ratio: 260 / 280;
+    border: 2px solid #142E46;
+    border-radius: 10px;
+    display: block;
+    transition: filter 0.2s ease;
+}
+
+.about-doc-link:hover .about-doc-img {
+    filter: brightness(0.7);
+}
+
+.about-doc-link:active .about-doc-img {
+    filter: brightness(0.6);
+}
+
+.about-doc-caption {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 20px;
+    color: #142E46;
+    text-align: center;
+    margin: 0;
+}
+
+/* ===== ЛАЙТБОКС ОБО МНЕ (без навигации) ===== */
+.about-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(20, 20, 20, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    cursor: pointer;
+}
+
+.about-lightbox.active {
+    display: flex;
+}
+
+.about-lightbox-img {
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 10px;
+    cursor: default;
+}
+
+/* --- Адаптив для страницы Обо мне --- */
+@media (max-width: 900px) {
+    .about-docs-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .about-doc-card {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .about-bio-card {
+        padding: 25px;
+    }
+}
+
+/* ===== СТРАНИЦА ПОРТФОЛИО ===== */
+.portfolio-page {
+    padding: 60px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.portfolio-page-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 36px;
+    color: #142E46;
+    background-color: #F8E3A2;
+    padding: 10px 60px;
+    border-radius: 10px;
+    margin: 0;
+}
+
+/* --- Вводный текст --- */
+.portfolio-intro {
+    background-color: #F8E3A2;
+    color: #142E46;
+    padding: 20px 30px;
+    border-radius: 10px;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.portfolio-intro p {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 22px;
+    line-height: 1.3;
+    color: #142E46;
+    margin-bottom: 8px;
+    text-align: justify;
+}
+
+.portfolio-intro p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- Табы --- */
+.portfolio-tabs {
+    display: flex;
+    background-color: #F8E3A2;
+    border-radius: 10px;
+    padding: 10px 60px;
+    gap: 60px;
+}
+
+.portfolio-tab {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 24px;
+    color: #142E46;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 0;
+}
+
+.portfolio-tab.active {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    color: #2A669E;
+}
+
+/* --- Сетка работ --- */
+.portfolio-grid-page {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.portfolio-card-page {
+    display: block;
+    border: 5px solid #F8E3A2;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+    position: relative;
+}
+
+.portfolio-card-page img {
+    width: 100%;
+    aspect-ratio: 279.65 / 336;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    transition: filter 0.2s ease;
+}
+
+.portfolio-card-page:hover img {
+    filter: brightness(0.7);
+}
+
+.portfolio-card-page:active img {
+    filter: brightness(0.6);
+}
+
+/* --- Пагинация --- */
+.portfolio-pagination {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.portfolio-page-btn {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 20px;
+    color: #142E46;
+    background-color: #F8E3A2;
+    border: 2px solid #F8E3A2;
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.portfolio-page-btn:hover {
+    background-color: #E9C46D;
+    border-color: #E9C46D;
+}
+
+.portfolio-page-btn.active {
+    background-color: #142E46;
+    color: #F8E3A2;
+    border-color: #142E46;
+}
+
+/* --- Лайтбокс портфолио (со стрелками) --- */
+.portfolio-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(20, 20, 20, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.portfolio-lightbox.active {
+    display: flex;
+}
+
+.portfolio-lightbox-img {
+    max-width: 80%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.portfolio-lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #F8E3A2;
+    font-size: 60px;
+    cursor: pointer;
+    padding: 20px;
+    transition: color 0.2s, transform 0.2s;
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+}
+
+.portfolio-lightbox-arrow:hover {
+    color: #E9C46D;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.portfolio-lightbox-prev {
+    left: 60px;
+}
+
+.portfolio-lightbox-next {
+    right: 60px;
+}
+
+/* --- Адаптив для страницы портфолио --- */
+@media (max-width: 900px) {
+    .portfolio-grid-page {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .portfolio-tabs {
+        gap: 30px;
+        padding: 10px 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .portfolio-grid-page {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-tabs {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
