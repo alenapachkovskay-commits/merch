@@ -5,7 +5,7 @@
 @section('content')
     <div class="dashboard-page">
         <div class="dashboard-header">
-            <h1 class="page-title">Аккаунт</h1>
+            <h1 class="page-title">Акаунт</h1>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="btn-logout">Выход →</button>
