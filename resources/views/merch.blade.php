@@ -36,19 +36,18 @@
                                 <p class="product-name">{{ $product->name }}</p>
                                 <p class="product-price">{{ number_format($product->price, 0) }} ₽</p>
                             </div>
-                            <button class="favorite-btn" data-product="{{ $product->id }}">
-                                <!-- SVG пустое сердечко -->
+                            <button class="favorite-btn {{ in_array($product->id, $favoriteIds) ? 'active' : '' }}"
+                                    data-product="{{ $product->id }}">
                                 <svg class="heart-outline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                                 </svg>
-                                <!-- SVG залитое сердечко -->
                                 <svg class="heart-filled" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                                 </svg>
                             </button>
                         </div>
                         <div class="product-info">
-                            <p class="product-desc">{{ $product->description }}</p>
+                            <p class="product-name-bottom">{{ $product->name }}</p>
                             <p class="product-price-bottom">{{ number_format($product->price, 0) }} ₽</p>
                         </div>
                     </a>
@@ -91,7 +90,16 @@
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
-                this.classList.toggle('active');
+                fetch('{{ route("favorites.toggle") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({ product_id: this.dataset.product })
+                })
+                    .then(r => r.json())
+                    .then(data => this.classList.toggle('active', data.status === 'added'));
             });
         });
     </script>

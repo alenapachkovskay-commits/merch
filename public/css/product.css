@@ -1,0 +1,195 @@
+.product-page {
+    background: #142E46;
+    min-height: 100vh;
+    padding: 40px;
+    color: #F8E3A2;
+}
+
+.product-page-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+.back-btn {
+    display: inline-block;
+    color: #F8E3A2;
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-size: 16px;
+    transition: opacity 0.2s;
+}
+.back-btn:hover {
+    opacity: 0.7;
+}
+.product-top {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.product-photo img {
+    width: 300px;
+    border-radius: 10px;
+}
+
+.product-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.product-price-big {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.product-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.btn-cart {
+    background: #F8E3A2;
+    color: #142E46;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-fav {
+    background: #F8E3A2;
+    color: #142E46;
+    border: none;
+    width: 48px;
+    height: 44px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.section-title {
+    font-size: 22px;
+    margin: 25px 0 15px;
+}
+
+.product-desc-full {
+    line-height: 1.6;
+}
+
+.reviews-block {
+    max-width: 700px;
+}
+
+.review-item {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(248, 227, 162, .2);
+}
+
+.review-author {
+    font-weight: bold;
+}
+
+.stars {
+    color: #E9C46D;
+}
+
+.review-photo {
+    width: 80px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.review-date {
+    font-size: 12px;
+    opacity: .7;
+}
+
+.no-reviews {
+    opacity: .7;
+}
+
+.btn-write-review, .btn-submit-review {
+    background: #F8E3A2;
+    color: #142E46;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px 0;
+}
+
+#reviewForm {
+    margin-top: 20px;
+}
+
+.form-label {
+    margin: 12px 0 5px;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #F8E3A2;
+    color: #142E46;
+    font-family: inherit;
+}
+
+.form-textarea {
+    min-height: 80px;
+}
+
+.star-rating .star {
+    font-size: 28px;
+    cursor: pointer;
+    color: rgba(248, 227, 162, .3);
+}
+
+.star-rating .star.filled {
+    color: #E9C46D;
+}
+
+.moderation-note {
+    font-size: 12px;
+    opacity: .7;
+    margin-top: 10px;
+}
+.cart-counter {
+    display: flex;
+    align-items: center;
+    background: #F8E3A2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.counter-btn {
+    background: #F8E3A2;
+    border: none;
+    color: #142E46;
+    font-size: 20px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+}
+.cart-counter span {
+    padding: 0 20px;
+    font-size: 16px;
+    color: #142E46;
+    font-weight: bold;
+}
+.btn-fav {
+    background: #F8E3A2;
+    color: #142E46;
+    border: none;
+    width: 48px;
+    height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+}
+.btn-fav.active {
+    color: #ff4d4d;
+}

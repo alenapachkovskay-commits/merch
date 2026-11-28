@@ -13,7 +13,7 @@
 
         @auth
             {{-- Если пользователь залогинен --}}
-            <a href="{{ route('profile') }}" class="profile-icon">
+            <a href="{{ route('dashboard') }}" class="profile-icon">
                 <img src="{{ asset('images/icons/profile.svg') }}" alt="Профиль">
             </a>
         @else

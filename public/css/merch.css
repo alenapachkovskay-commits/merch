@@ -244,7 +244,7 @@
 /* Текстовый блок снизу — кремовый фон, тёмно-синий текст */
 .product-info {
     height: 28%;
-    padding: 0px 12px;
+    padding: 2px 12px;
     background: #F8E3A2;
     display: flex;
     flex-direction: column;
@@ -253,8 +253,8 @@
     font-family: 'PenguinAttack', sans-serif;
 }
 
-.product-desc {
-    font-size: 14px;
+.product-name-bottom {
+    font-size: 20px;
     line-height: 1.25;
     color: #142E46;
     overflow: hidden;

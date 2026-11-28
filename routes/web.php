@@ -3,7 +3,11 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MerchController;
-
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\FavoriteController;
 // ТВОЯ ГЛАВНАЯ СТРАНИЦА
 Route::get('/', function () {
     return view('home');
@@ -20,19 +24,29 @@ Route::get('/portfolio', function () {
 
 Route::get('/merch', [MerchController::class, 'index'])->name('merch');
 
-Route::get('/product/{id}', function ($id) {
-    return "Страница товара $id — пока в разработке";
-})->name('product.show');
+Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.show');
+Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
 // Dashboard (оставляем для админки/личного кабинета)
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])->name('dashboard');
 
 // Профиль (Breeze создал контроллер, оставляем его)
 Route::middleware('auth')->group(function () {
+    // Профиль (Breeze)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Корзина
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
+    Route::patch('/cart/{id}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
+
+    // Избранное
+    Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
+    Route::post('/favorites/toggle', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
 });
 
 require __DIR__ . '/auth.php';

@@ -1,0 +1,18 @@
+.cart-page { background: #142E46; min-height: 100vh; padding: 40px; color: #F8E3A2; }
+.page-title { font-family: 'PenguinAttack', sans-serif; font-size: 32px; margin-bottom: 30px; }
+.cart-list { display: flex; flex-direction: column; gap: 15px; }
+.cart-item { display: flex; align-items: center; gap: 20px; background: #F8E3A2; padding: 15px; border-radius: 12px; color: #142E46; }
+.cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-weight: bold; font-size: 16px; }
+.cart-item-price { opacity: .7; }
+.qty-form { display: flex; gap: 5px; align-items: center; }
+.qty-input { width: 60px; padding: 6px; border-radius: 6px; border: 1px solid #142E46; text-align: center; }
+.qty-btn { background: #142E46; color: #F8E3A2; border: none; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.cart-item-total { font-weight: bold; min-width: 100px; text-align: right; }
+.remove-btn { background: none; border: none; color: #c0392b; font-size: 20px; cursor: pointer; }
+.cart-summary { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; }
+.cart-total { font-size: 24px; }
+.btn-checkout { background: #F8E3A2; color: #142E46; padding: 14px 40px; border-radius: 10px; text-decoration: none; font-weight: bold; }
+.empty-cart, .btn-back { font-size: 18px; }
+.btn-back { display: inline-block; margin-top: 15px; color: #F8E3A2; }
