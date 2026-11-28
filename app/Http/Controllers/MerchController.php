@@ -11,10 +11,31 @@ class MerchController extends Controller
     public function index(Request $request)
     {
         $categories = Category::all();
-        $products = Product::where('is_active', true)
-            ->when($request->category, fn($q, $c) => $q->where('category_id', $c))
-            ->with('category')
-            ->get();
+
+        $query = Product::where('is_active', true)->with('category');
+
+        // Фильтр по категории
+        if ($request->category) {
+            $query->where('category_id', $request->category);
+        }
+
+        // Сортировка
+        switch ($request->sort) {
+            case 'price_asc':
+                $query->orderBy('price', 'asc');
+                break;
+            case 'price_desc':
+                $query->orderBy('price', 'desc');
+                break;
+            case 'newest':
+                $query->orderBy('created_at', 'desc');
+                break;
+            default:
+                $query->orderBy('created_at', 'desc');
+        }
+
+        $products = $query->paginate(10)->withQueryString();
+
         return view('merch', compact('products', 'categories'));
     }
 }

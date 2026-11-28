@@ -23,104 +23,156 @@
     font-family: 'Remains';
     src: url('../fonts/remains.otf') format('opentype');
 }
-
+/* ===== СТРАНИЦА МЕРЧА ===== */
+/* Как в портфолио: flex-column + align-items center + gap */
 .merch-page {
-    background: #1a2744;
-    min-height: 100vh;
-    padding: 40px;
+    padding: 60px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .merch-header {
+    width: 100%;
+    max-width: 1100px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
 }
 
 .merch-title {
-    color: #f0e6c8;
-    font-size: 32px;
-    font-family: 'Georgia', serif;
+    color: #F8E3A2;
+    font-size: 36px;
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    margin: 0;
 }
 
-.sort-btn {
-    background: #f0e6c8;
-    color: #1a2744;
+/* Сортировка */
+.sort-select {
+    background: #F8E3A2;
+    color: #142E46;
     border: none;
-    padding: 10px 20px;
-    border-radius: 20px;
+    padding: 10px 35px 10px 20px;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 16px;
+    font-family: 'PenguinAttack', sans-serif;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23142E46' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
 }
 
+.select.sort-select option {
+    padding: 10px 16px;
+    color: #142E46;
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.select.sort-select option:hover,
+.select.sort-select option.selected {
+    background: #E9C46D;
+    color: #142E46;
+}
+/* Фильтры */
 .filter-bar {
+    width: 100%;
+    max-width: 1100px;
     display: flex;
     gap: 10px;
-    margin-bottom: 30px;
     flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px 0 20px 0;
+}
+/* Оверлей с названием и ценой поверх фото при наведении */
+.product-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    color: #F8E3A2;
+    text-align: center;
+    padding: 10px;
+    z-index: 1;
 }
 
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+.product-name {
+    font-size: 20px;
+    margin: 0 0 6px;
+    font-family: 'PenguinAttack', sans-serif;
+    color: #F8E3A2;
+}
+
+.product-price {
+    font-size: 20px;
+    margin: 0;
+    font-family: 'PenguinAttack', sans-serif;
+    color: #F8E3A2;
+}
 .filter-btn {
-    color: #f0e6c8;
+    color: #F8E3A2;
     text-decoration: none;
     padding: 8px 16px;
-    border: 1px solid #f0e6c8;
-    border-radius: 20px;
-    font-size: 14px;
+    border: 1px solid #F8E3A2;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: 'PenguinAttack', sans-serif;
     transition: 0.3s;
 }
 
 .filter-btn:hover,
 .filter-btn.active {
-    background: #f0e6c8;
-    color: #1a2744;
+    background: #F8E3A2;
+    color: #142E46;
 }
 
+/* Сетка — 5 колонок, та же ширина что в портфолио */
 .products-grid {
+    width: 100%;
+    max-width: 1100px;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 20px;
 }
 
-@media (max-width: 1200px) {
-    .products-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
 
-@media (max-width: 900px) {
-    .products-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
 
-@media (max-width: 600px) {
-    .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
+/* ===== КАРТОЧКА ТОВАРА ===== */
+/* Форма как в портфолио: border 5px #F8E3A2, radius 20px, тот же aspect-ratio */
 .product-card {
-    background: #f0e6c8;
-    border-radius: 12px;
+    display: block;
+    border: 5px solid #F8E3A2;
+    border-radius: 20px;
     overflow: hidden;
-    transition: transform 0.3s;
-}
-
-.product-card:hover {
-    transform: translateY(-5px);
+    position: relative;
+    aspect-ratio: 270 / 360;
+    background: #F8E3A2;
 }
 
 .product-link {
+    display: block;
+    height: 100%;
     text-decoration: none;
     color: inherit;
-    display: block;
 }
 
+/* Фото урезано снизу ради текстового блока */
 .product-image-wrap {
     position: relative;
     width: 100%;
-    height: 224px;
+    height: 72%;
     overflow: hidden;
     background: #d4c8a8;
 }
@@ -129,60 +181,55 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: filter 0.3s;
+    display: block;
+    transition: filter 0.2s ease;
 }
 
-.product-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 0.3s;
-    color: #f0e6c8;
-    text-align: center;
-    padding: 10px;
+.product-card:hover .product-image-wrap img {
+    filter: brightness(0.7);
 }
 
-.product-image-wrap:hover .product-overlay {
-    opacity: 1;
+.product-card:active .product-image-wrap img {
+    filter: brightness(0.6);
 }
 
-.product-name {
-    font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.product-price {
-    font-size: 18px;
-}
-
+/* Сердечко — видно только при наведении на карточку */
 .favorite-btn {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 8px;
+    right: 8px;
     background: none;
     border: none;
     cursor: pointer;
-    width: 28px;
-    height: 28px;
-    color: #f0e6c8;
+    width: 26px;
+    height: 26px;
+    color: #F8E3A2;
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity 0.2s ease, transform 0.2s ease;
     z-index: 2;
+    padding: 0;
 }
 
-.product-image-wrap:hover .favorite-btn {
+.product-card:hover .favorite-btn {
     opacity: 1;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.15);
+}
+
+.favorite-btn svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.favorite-btn .heart-outline {
+    display: block;
 }
 
 .favorite-btn .heart-filled {
     display: none;
-    color: #ff4d4d;
 }
 
 .favorite-btn.active .heart-outline {
@@ -191,21 +238,45 @@
 
 .favorite-btn.active .heart-filled {
     display: block;
+    color: #F8E3A2;
 }
 
+/* Текстовый блок снизу — кремовый фон, тёмно-синий текст */
 .product-info {
-    padding: 12px;
+    height: 28%;
+    padding: 0px 12px;
+    background: #F8E3A2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #142E46;
+    font-family: 'PenguinAttack', sans-serif;
 }
 
 .product-desc {
-    font-size: 12px;
-    color: #4a4a4a;
-    margin-bottom: 8px;
-    line-height: 1.4;
+    font-size: 14px;
+    line-height: 1.25;
+    color: #142E46;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    margin: 0;
 }
 
 .product-price-bottom {
-    font-size: 16px;
-    font-weight: bold;
-    color: #1a2744;
+    font-size: 20px;
+    color: #142E46;
+    margin: 0;
+}
+@media (max-width: 1200px) {
+    .products-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 900px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
 }

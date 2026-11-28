@@ -28,5 +28,6 @@
         @include('partials.footer')
 </footer>
 <script src="{{ asset('js/lightbox.js') }}"></script>
+@stack('scripts')
 </body>
 </html>

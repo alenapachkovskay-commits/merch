@@ -8,7 +8,11 @@
         <div class="merch-header">
             <h1 class="merch-title">Мерч</h1>
             <div class="merch-controls">
-                <button class="sort-btn">Сортировка ↓</button>
+                <select onchange="window.location.href='{{ route('merch') }}?category={{ request()->category }}&sort=' + this.value" class="sort-select">
+                    <option value="newest" {{ request()->sort == 'newest' ? 'selected' : '' }}>Сначала новые</option>
+                    <option value="price_asc" {{ request()->sort == 'price_asc' ? 'selected' : '' }}>Сначала дешёвые</option>
+                    <option value="price_desc" {{ request()->sort == 'price_desc' ? 'selected' : '' }}>Сначала дорогие</option>
+                </select>
             </div>
         </div>
 
@@ -53,5 +57,42 @@
                 <p>Товары не найдены</p>
             @endforelse
         </div>
+        @if($products->hasPages())
+            <div class="portfolio-pagination">
+                {{-- Кнопка "Назад" --}}
+                @if($products->onFirstPage())
+                    <button class="portfolio-page-btn" disabled>‹</button>
+                @else
+                    <a href="{{ $products->previousPageUrl() }}" class="portfolio-page-btn">‹</a>
+                @endif
+
+                {{-- Номера страниц --}}
+                @foreach(range(1, $products->lastPage()) as $i)
+                    @if($i == $products->currentPage())
+                        <button class="portfolio-page-btn active">{{ $i }}</button>
+                    @else
+                        <a href="{{ $products->url($i) }}" class="portfolio-page-btn">{{ $i }}</a>
+                    @endif
+                @endforeach
+
+                {{-- Кнопка "Вперёд" --}}
+                @if($products->hasMorePages())
+                    <a href="{{ $products->nextPageUrl() }}" class="portfolio-page-btn">›</a>
+                @else
+                    <button class="portfolio-page-btn" disabled>›</button>
+                @endif
+            </div>
+        @endif
     </div>
 @endsection
+@push('scripts')
+    <script>
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+@endpush
