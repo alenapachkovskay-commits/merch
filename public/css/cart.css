@@ -1,6 +1,6 @@
 /* ===== СТРАНИЦА КОРЗИНЫ ===== */
 .cart-page {
-    padding: 10px 0 40px 0;
+    padding: 10px 0 200px 0;
     color: #F8E3A2;
     font-family: 'PenguinAttack', sans-serif;
 }
@@ -304,9 +304,9 @@
     .cart-layout { grid-template-columns: 1fr; }
     .cart-item { flex-wrap: wrap; }
 }
-/* ===== СТРАНИЦА ИЗБРАННОГО ===== */
+/* ===== СТРАНИЦА ИЗБРАННОГО ===== *//* ===== СТРАНИЦА ИЗБРАННОГО ===== */
 .favorites-page {
-    padding: 40px 0;
+    padding: 10px 0 40px 0;
     color: #F8E3A2;
     font-family: 'PenguinAttack', sans-serif;
 }
@@ -315,11 +315,12 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto 20px;
+    padding-bottom: 10px;
 }
 
+.favorites-page .cart-tabs {
+    margin-bottom: 30px;
+}
 .favorites-title {
     color: #F8E3A2;
     font-size: 32px;
@@ -328,15 +329,11 @@
     margin: 0;
 }
 
-.favorites-page .cart-tabs {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto 30px;
-}
+
 
 .favorites-page .products-grid {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(5, 1fr);

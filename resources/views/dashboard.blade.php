@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Аккаунт — Yong.lixx')
+
 @section('content')
     <div class="dashboard-page">
         <div class="dashboard-header">
@@ -10,17 +12,19 @@
             </form>
         </div>
 
-        <div class="dashboard-top">
+        <div class="profile-card">
             <div class="profile-info">
                 <div class="avatar-circle"></div>
                 <div class="profile-data">
                     <p class="profile-name">{{ auth()->user()->name }}</p>
-                    <p class="profile-phone">+{{ substr(auth()->user()->phone ?? '0000000000', 1, 4) }}****</p>
-                    <p class="profile-email">{{ substr(auth()->user()->email, 0, 4) }}*****@gmail.com</p>
+                    <p class="profile-phone">{{ auth()->user()->phone ?? 'телефон не указан' }}</p>
+                    <p class="profile-email">{{ auth()->user()->email }}</p>
                 </div>
             </div>
 
-            @include('partials.cart-tabs', ['active' => ''])
+            <div class="profile-tabs-wrap">
+                @include('partials.cart-tabs', ['active' => ''])
+            </div>
         </div>
 
         <a href="{{ route('profile.edit') }}" class="edit-profile-link">редактировать профиль</a>
@@ -42,14 +46,20 @@
                     <tbody>
                     @foreach($orders as $order)
                         <tr>
-                            <td>{{ $order->created_at->format('d.m.Y H:i') }}</td>
                             <td>#{{ $order->id }}</td>
+                            <td>{{ $order->created_at->format('d.m.Y H:i') }}</td>
                             <td>{{ $order->payment_status === 'paid' ? 'Оплачен' : 'Не оплачен' }}</td>
                             <td>{{ $order->shipping_status }}</td>
                             <td>{{ number_format($order->total, 0) }} ₽</td>
                         </tr>
                     @endforeach
                     </tbody>
+                    <tfoot>
+                    <tr>
+                        <td colspan="4" class="orders-total-label">Сумма выполненных заказов:</td>
+                        <td class="orders-total-value">{{ number_format($orders->sum('total'), 0) }} ₽</td>
+                    </tr>
+                    </tfoot>
                 </table>
             @else
                 <p class="no-orders">Заказов пока нет</p>
