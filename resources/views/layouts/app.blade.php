@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Yong.lixx')</title>
     <!-- Подключаем ТВОЙ CSS вместо Vite -->
+    <link rel="stylesheet" href="{{ asset('css/merch.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>

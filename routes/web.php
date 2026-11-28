@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MerchController;
 
 // ТВОЯ ГЛАВНАЯ СТРАНИЦА
 Route::get('/', function () {
@@ -17,10 +18,11 @@ Route::get('/portfolio', function () {
     return view('portfolio');
 })->name('portfolio');
 
-Route::get('/merch', function () {
-    return view('merch');
-})->name('merch');
+Route::get('/merch', [MerchController::class, 'index'])->name('merch');
 
+Route::get('/product/{id}', function ($id) {
+    return "Страница товара $id — пока в разработке";
+})->name('product.show');
 // Dashboard (оставляем для админки/личного кабинета)
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -33,4 +35,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
