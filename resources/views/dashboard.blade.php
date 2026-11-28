@@ -14,7 +14,11 @@
 
         <div class="profile-card">
             <div class="profile-info">
-                <div class="avatar-circle"></div>
+                <div class="avatar-circle">
+                    @if(auth()->user()->avatar)
+                        <img src="{{ asset('images/avatars/' . auth()->user()->avatar) }}" alt="{{ auth()->user()->name }}">
+                    @endif
+                </div>
                 <div class="profile-data">
                     <p class="profile-name">{{ auth()->user()->name }}</p>
                     <p class="profile-phone">{{ auth()->user()->phone ?? 'телефон не указан' }}</p>

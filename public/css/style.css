@@ -60,9 +60,14 @@ body {
     height: 65px; /* подбери под свой SVG соцсетей */
     width: auto;
 }
-
+.header-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
 .profile-icon img {
-    height: 58px; /* подбери под свой SVG соцсетей */
+    height: 60px; /* подбери под свой SVG соцсетей */
     width: auto;
     align-items: center;
     font-size: 0px;

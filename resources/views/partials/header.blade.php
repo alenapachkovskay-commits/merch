@@ -12,12 +12,17 @@
         <a href="{{ route('merch') }}">Мерч</a>
 
         @auth
-            {{-- Если пользователь залогинен --}}
+            <a href="{{ route('favorites.index') }}">Избранное</a>
+            <a href="{{ route('cart.index') }}">Корзина</a>
+
             <a href="{{ route('dashboard') }}" class="profile-icon">
-                <img src="{{ asset('images/icons/profile.svg') }}" alt="Профиль">
+                @if(auth()->user()->avatar)
+                    <img class="header-avatar" src="{{ asset('images/avatars/' . auth()->user()->avatar) }}" alt="Профиль">
+                @else
+                    <img src="{{ asset('images/icons/profile.svg') }}" alt="Профиль">
+                @endif
             </a>
         @else
-            {{-- Если гость --}}
             <a href="{{ route('login') }}" class="profile-icon">
                 <img src="{{ asset('images/icons/profile.svg') }}" alt="Войти">
             </a>

@@ -1,29 +1,114 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
+@section('title', 'Редактировать профиль — Yong.lixx')
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
+@section('content')
+    <div class="profile-edit-page">
+        <div class="profile-edit-header">
+            <h1 class="page-title">Редактировать профиль</h1>
+            <a href="{{ route('dashboard') }}" class="back-link">← Вернуться в аккаунт</a>
         </div>
+
+        @if(session('status'))
+            <div class="edit-success">{{ session('status') }}</div>
+        @endif
+
+        <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="profile-edit-form">
+            @csrf
+            @method('PATCH')
+
+            <!-- Фото -->
+            <div class="form-group-avatar">
+                <div class="avatar-circle-preview">
+                    @if(auth()->user()->avatar)
+                        <img src="{{ asset('images/avatars/' . auth()->user()->avatar) }}" alt="">
+                    @endif
+                </div>
+                <label for="avatar" class="btn-avatar">выбрать новое фото</label>
+                <input type="file" id="avatar" name="avatar" accept="image/*" hidden>
+                @error('avatar')
+                <span class="form-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- ФИО -->
+            <div class="form-group">
+                <label for="name">ФИО(полностью)*</label>
+                <input type="text" id="name" name="name" value="{{ old('name', auth()->user()->name) }}" required>
+                @error('name')
+                <span class="form-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Телефон (только цифры) -->
+            <div class="form-group">
+                <label for="phone">Контактный телефон*</label>
+                <input type="tel" id="phone" name="phone" value="{{ old('phone', auth()->user()->phone) }}"
+                       inputmode="numeric" pattern="[0-9+]*" placeholder="+79123456789" required>
+                @error('phone')
+                <span class="form-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Пароль -->
+            <div class="form-group">
+                <label for="password">Изменить пароль*</label>
+                <input type="password" id="password" name="password" placeholder="Минимум 8 символов, буквы и цифры" minlength="8">
+                @error('password')
+                <span class="form-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email*</label>
+                <input type="email" id="email" name="email" value="{{ old('email', auth()->user()->email) }}" required>
+                @error('email')
+                <span class="form-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Согласия -->
+            <div class="form-group-checkbox">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="consent_personal" value="1" {{ old('consent_personal', auth()->user()->consent_personal ?? false) ? 'checked' : '' }}>
+                    <span>Согласие на обработку персональных данных*</span>
+                </label>
+                @error('consent_personal')
+                <span class="form-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="form-group-checkbox">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="consent_notifications" value="1" {{ old('consent_notifications', auth()->user()->consent_notifications ?? false) ? 'checked' : '' }}>
+                    <span>Хочу получать уведомления об акциях по почту</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn-save">Сохранить изменения</button>
+        </form>
     </div>
-</x-app-layout>
+@endsection
+
+@push('scripts')
+    <script>
+        // Только цифры в поле телефона
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9+]/g, '');
+        });
+
+        // Превью аватара при выборе файла
+        document.getElementById('avatar').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const preview = document.querySelector('.avatar-circle-preview');
+                    preview.innerHTML = '<img src="' + ev.target.result + '" alt="">';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+@endpush
