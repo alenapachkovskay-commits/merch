@@ -1,18 +1,356 @@
-.cart-page { background: #142E46; min-height: 100vh; padding: 40px; color: #F8E3A2; }
-.page-title { font-family: 'PenguinAttack', sans-serif; font-size: 32px; margin-bottom: 30px; }
-.cart-list { display: flex; flex-direction: column; gap: 15px; }
-.cart-item { display: flex; align-items: center; gap: 20px; background: #F8E3A2; padding: 15px; border-radius: 12px; color: #142E46; }
-.cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
-.cart-item-info { flex: 1; }
-.cart-item-name { font-weight: bold; font-size: 16px; }
-.cart-item-price { opacity: .7; }
-.qty-form { display: flex; gap: 5px; align-items: center; }
-.qty-input { width: 60px; padding: 6px; border-radius: 6px; border: 1px solid #142E46; text-align: center; }
-.qty-btn { background: #142E46; color: #F8E3A2; border: none; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
-.cart-item-total { font-weight: bold; min-width: 100px; text-align: right; }
-.remove-btn { background: none; border: none; color: #c0392b; font-size: 20px; cursor: pointer; }
-.cart-summary { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; }
-.cart-total { font-size: 24px; }
-.btn-checkout { background: #F8E3A2; color: #142E46; padding: 14px 40px; border-radius: 10px; text-decoration: none; font-weight: bold; }
-.empty-cart, .btn-back { font-size: 18px; }
-.btn-back { display: inline-block; margin-top: 15px; color: #F8E3A2; }
+/* ===== СТРАНИЦА КОРЗИНЫ ===== */
+.cart-page {
+    padding: 10px 0 40px 0;
+    color: #F8E3A2;
+    font-family: 'PenguinAttack', sans-serif;
+}
+
+.cart-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 10px;
+}
+
+.page-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 32px;
+    color: #F8E3A2;
+    margin: 0;
+}
+
+.back-link {
+    color: #F8E3A2;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #E9C46D;
+}
+
+/* ===== ТАБЫ КОРЗИНА / ИЗБРАННОЕ ===== */
+.cart-tabs {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.tab-btn {
+    background: #FBF0CF;
+    color: #142E46;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 30px;
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 18px;
+    text-decoration: none;
+    min-width: 160px;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.tab-btn:hover {
+    background: #E9C46D;
+}
+
+.tab-btn.active {
+    background: #E9C46D;
+}
+
+/* ===== ДВУХКОЛОНОЧНЫЙ LAYOUT ===== */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 30px;
+    align-items: start;
+}
+
+/* ===== СПИСОК ТОВАРОВ ===== */
+.cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(248, 227, 162, 0.10);
+    padding: 15px 20px;
+    border-radius: 12px;
+    color: #F8E3A2;
+}
+
+.cart-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-name {
+    font-size: 16px;
+    margin: 0 0 6px;
+    line-height: 1.3;
+}
+
+.cart-item-unit {
+    font-size: 13px;
+    opacity: 0.7;
+    margin: 0;
+}
+
+/* Контрол количества — тёмная плашка */
+.qty-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #142E46;
+    border-radius: 10px;
+    padding: 6px 12px;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    color: #F8E3A2;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    font-family: 'PenguinAttack', sans-serif;
+}
+
+.qty-btn:hover {
+    color: #E9C46D;
+}
+
+.qty-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.qty-value {
+    min-width: 20px;
+    text-align: center;
+    font-size: 16px;
+    color: #F8E3A2;
+}
+
+.cart-item-total {
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 90px;
+    text-align: right;
+    margin: 0;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #F8E3A2;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.2s;
+    font-family: 'PenguinAttack', sans-serif;
+}
+
+.remove-btn:hover {
+    color: #E9C46D;
+}
+
+/* ===== САЙДБАР ===== */
+.cart-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.promocode-box {
+    background: #F8E3A2;
+    color: #142E46;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.promocode-label {
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.promocode-row {
+    display: flex;
+    gap: 8px;
+}
+
+.promocode-input {
+    flex: 1;
+    background: #FBF0CF;
+    border: 1px solid #142E46;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 14px;
+    color: #142E46;
+    min-width: 0;
+}
+
+.promocode-input::placeholder {
+    color: #142E46;
+    opacity: 0.5;
+}
+
+.promocode-btn {
+    background: #142E46;
+    color: #F8E3A2;
+    border: none;
+    border-radius: 8px;
+    width: 40px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'PenguinAttack', sans-serif;
+    transition: background-color 0.2s;
+}
+
+.promocode-btn:hover {
+    background: #2A669E;
+}
+
+.promocode-error {
+    color: #c0392b;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+/* Итоги */
+.cart-summary {
+    background: #F8E3A2;
+    color: #142E46;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    margin: 0;
+}
+
+.discount-row {
+    color: #2A669E;
+}
+
+.total-row {
+    font-size: 18px;
+    font-weight: bold;
+    border-top: 1px solid rgba(20, 46, 70, 0.3);
+    padding-top: 10px;
+}
+
+.btn-checkout {
+    display: block;
+    background: #E9C46D;
+    color: #142E46;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 18px;
+    margin-top: 6px;
+    transition: background-color 0.2s;
+}
+
+.btn-checkout:hover {
+    background: #F8E3A2;
+}
+
+/* ===== ПУСТАЯ КОРЗИНА ===== */
+.empty-cart {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.btn-back {
+    display: inline-block;
+    color: #F8E3A2;
+    font-size: 18px;
+    text-decoration: underline;
+}
+
+.btn-back:hover {
+    color: #E9C46D;
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+    .cart-layout { grid-template-columns: 1fr; }
+    .cart-item { flex-wrap: wrap; }
+}
+/* ===== СТРАНИЦА ИЗБРАННОГО ===== */
+.favorites-page {
+    padding: 40px 0;
+    color: #F8E3A2;
+    font-family: 'PenguinAttack', sans-serif;
+}
+
+.favorites-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 20px;
+}
+
+.favorites-title {
+    color: #F8E3A2;
+    font-size: 32px;
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    margin: 0;
+}
+
+.favorites-page .cart-tabs {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 30px;
+}
+
+.favorites-page .products-grid {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 1200px) {
+    .favorites-page .products-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 900px) {
+    .favorites-page .products-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .favorites-page .products-grid { grid-template-columns: repeat(2, 1fr); }
+}

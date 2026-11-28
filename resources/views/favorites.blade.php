@@ -1,8 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="merch-page">
-        <h1 class="merch-title">Избранное</h1>
+    <div class="favorites-page">
+        <div class="favorites-top">
+            <h1 class="favorites-title">Избранное</h1>
+            <a href="{{ route('dashboard') }}" class="back-link">Вернуться в профиль →</a>
+        </div>
+
+        @include('partials.cart-tabs', ['active' => 'favorites'])
 
         @if($products->count())
             <div class="products-grid">
@@ -21,7 +26,7 @@
                                 </button>
                             </div>
                             <div class="product-info">
-                                <p class="product-name-bottom">{{ $product->name }}</p>
+                                <p class="product-desc">{{ $product->name }}</p>
                                 <p class="product-price-bottom">{{ number_format($product->price, 0) }} ₽</p>
                             </div>
                         </a>
@@ -29,7 +34,8 @@
                 @endforeach
             </div>
         @else
-            <p>В избранном пока пусто</p>
+            <p class="empty-cart">В избранном пока пусто</p>
+            <a href="{{ route('merch') }}" class="btn-back">Перейти к покупкам</a>
         @endif
     </div>
 @endsection

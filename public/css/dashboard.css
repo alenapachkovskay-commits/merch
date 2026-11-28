@@ -1,18 +1,111 @@
-.dashboard-page { background: #142E46; min-height: 100vh; padding: 40px; color: #F8E3A2; }
-.dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-.page-title { font-family: 'PenguinAttack', sans-serif; font-size: 32px; }
-.btn-logout { background: none; border: none; color: #F8E3A2; font-size: 18px; cursor: pointer; font-family: 'PenguinAttack', sans-serif; }
-.dashboard-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.profile-info { display: flex; align-items: center; gap: 20px; }
-.avatar-circle { width: 120px; height: 120px; border-radius: 50%; background: #F8E3A2; }
-.profile-name { font-size: 22px; margin-bottom: 8px; }
-.profile-phone, .profile-email { font-size: 16px; opacity: .8; }
-.profile-actions { display: flex; flex-direction: column; gap: 10px; }
-.btn-action { background: #F8E3A2; color: #142E46; padding: 12px 30px; border-radius: 10px; text-decoration: none; font-weight: bold; text-align: center; }
-.edit-profile-link { color: #F8E3A2; font-size: 14px; margin-bottom: 30px; display: inline-block; }
-.orders-section { background: rgba(248,227,162,.1); border-radius: 15px; padding: 30px; }
-.section-title { font-size: 24px; margin-bottom: 20px; }
-.orders-table { width: 100%; border-collapse: collapse; }
-.orders-table th, .orders-table td { padding: 12px; border-bottom: 1px solid rgba(248,227,162,.3); text-align: left; }
-.orders-table th { color: #F8E3A2; font-weight: bold; }
-.no-orders { opacity: .7; }
+.dashboard-page {
+    background: #142E46;
+    min-height: 100vh;
+    padding: 40px;
+    color: #F8E3A2;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 32px;
+}
+
+.btn-logout {
+    background: none;
+    border: none;
+    color: #F8E3A2;
+    font-size: 18px;
+    cursor: pointer;
+    font-family: 'PenguinAttack', sans-serif;
+}
+
+.dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #F8E3A2;
+}
+
+.profile-name {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.profile-phone, .profile-email {
+    font-size: 16px;
+    opacity: .8;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-action {
+    background: #F8E3A2;
+    color: #142E46;
+    padding: 12px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+}
+
+.edit-profile-link {
+    color: #F8E3A2;
+    font-size: 14px;
+    margin-bottom: 30px;
+    display: inline-block;
+}
+
+.orders-section {
+    background: rgba(248, 227, 162, .1);
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.orders-table th, .orders-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(248, 227, 162, .3);
+    text-align: left;
+}
+
+.orders-table th {
+    color: #F8E3A2;
+    font-weight: bold;
+}
+
+.no-orders {
+    opacity: .7;
+}

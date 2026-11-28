@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
         { src: 'images/portfolio/fanart-14.jpg', alt: 'Фан-арт 14' },
         { src: 'images/portfolio/fanart-15.jpg', alt: 'Фан-арт 15' },
         { src: 'images/portfolio/fanart-16.jpg', alt: 'Фан-арт 16' },
+        { src: 'images/portfolio/fanart-17.jpg', alt: 'Фан-арт 17' },
     ];
 
     const originalWorks = [

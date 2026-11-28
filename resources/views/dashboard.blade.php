@@ -20,10 +20,7 @@
                 </div>
             </div>
 
-            <div class="profile-actions">
-                <a href="{{ route('cart.index') }}" class="btn-action">Корзина</a>
-                <a href="{{ route('favorites.index') }}" class="btn-action">Избранное</a>
-            </div>
+            @include('partials.cart-tabs', ['active' => ''])
         </div>
 
         <a href="{{ route('profile.edit') }}" class="edit-profile-link">редактировать профиль</a>
