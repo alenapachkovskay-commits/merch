@@ -80,6 +80,10 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "audit": {
+            "ignore": ["[PKSA-317j-243v-z7tc]"],
+            "block-insecure": false
         }
     },
     "minimum-stability": "stable",

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админка</title>
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+</head>
+<body>
+<aside class="sidebar">
+    <h2>Yong.lixx</h2>
+    <nav>
+        <a href="{{ route('admin.dashboard') }}">Главная</a>
+        <a href="{{ route('admin.products.index') }}">Товары</a>
+        <a href="{{ route('admin.categories.index') }}">Категории</a>
+        <a href="{{ route('admin.reviews.index') }}">Отзывы</a>
+        <a href="{{ route('admin.orders.index') }}">Заказы</a>
+        <a href="{{ route('admin.downloads.index') }}">Файлы</a>
+        <a href="{{ route('home') }}">← На сайт</a>
+    </nav>
+</aside>
+<main class="admin-content">
+    @yield('content')
+</main>
+</body>
+</html>

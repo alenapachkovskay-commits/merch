@@ -6,7 +6,7 @@
         <a href="{{ route('merch') }}" class="back-btn">← Назад к мерчу</a>
         <div class="product-top">
             <div class="product-photo">
-                <img src="{{ asset('images/' . $product->image_url) }}" alt="{{ $product->name }}">
+                <img src="{{ asset('images/merch/' . $product->image_url) }}" alt="{{ $product->name }}">
             </div>
 
             <div class="product-side">

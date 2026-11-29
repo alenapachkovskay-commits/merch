@@ -12,6 +12,9 @@
         <a href="{{ route('merch') }}">Мерч</a>
 
         @auth
+            @if(auth()->user()->role === 'admin')
+                <a href="{{ route('admin.dashboard') }}" class="admin-link">Админ</a>
+            @endif
             <a href="{{ route('favorites.index') }}">Избранное</a>
             <a href="{{ route('cart.index') }}">Корзина</a>
 

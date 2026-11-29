@@ -6,10 +6,15 @@
     <div class="dashboard-page">
         <div class="dashboard-header">
             <h1 class="page-title">Акаунт</h1>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="btn-logout">Выход →</button>
-            </form>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                @if(auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" class="btn-admin">Админ-панель</a>
+                @endif
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn-logout">Выход →</button>
+                </form>
+            </div>
         </div>
 
         <div class="profile-card">

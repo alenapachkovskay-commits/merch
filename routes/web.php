@@ -8,7 +8,15 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\FavoriteController;
-// ТВОЯ ГЛАВНАЯ СТРАНИЦА
+
+// Админские контроллеры — через алиасы
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\DownloadController as AdminDownloadController;
+
+//  ГЛАВНАЯ СТРАНИЦА
 Route::get('/', function () {
     return view('home');
 })->name('home');
@@ -49,4 +57,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/favorites/toggle', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
 });
 
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::resource('products', AdminProductController::class);
+    Route::resource('categories', AdminCategoryController::class);
+    Route::resource('reviews', AdminReviewController::class)->only(['index', 'edit', 'update', 'destroy']);
+    Route::resource('orders', AdminOrderController::class)->only(['index', 'show', 'edit', 'update']);
+    Route::resource('downloads', AdminDownloadController::class);
+});
 require __DIR__ . '/auth.php';
