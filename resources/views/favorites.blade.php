@@ -15,7 +15,7 @@
                     <div class="product-card">
                         <a href="{{ route('product.show', $product->id) }}" class="product-link">
                             <div class="product-image-wrap">
-                                <img src="{{ asset('images/' . $product->image_url) }}" alt="{{ $product->name }}">
+                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
                                 <div class="product-overlay">
                                     <p class="product-name">{{ $product->name }}</p>
                                     <p class="product-price">{{ number_format($product->price, 0) }} ₽</p>

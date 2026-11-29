@@ -29,11 +29,9 @@
                 <td>{{ $p->id }}</td>
                 <td>
                     @if($p->image_url)
-                        @if(str_starts_with($p->image_url, 'products/'))
-                            <img src="{{ asset('storage/' . $p->image_url) }}" width="50">
-                        @else
-                            <img src="{{ asset('images/merch/' . $p->image_url) }}" width="50">
-                        @endif
+                        <img src="{{ $p->image_url }}" width="50" style="object-fit:cover;border-radius:4px;">
+                    @else
+                        —
                     @endif
                 </td>
                 <td>{{ $p->name }}</td>

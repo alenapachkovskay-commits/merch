@@ -47,4 +47,16 @@ class Product extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+    public function getImageUrlAttribute($value)
+    {
+        if (!$value) return asset('images/placeholder.png');
+
+        // Если путь начинается с products/ — это загрузка через админку (storage)
+        if (str_starts_with($value, 'products/')) {
+            return asset('storage/' . $value);
+        }
+
+        // Иначе — это файл в public/images/merch/
+        return asset('images/merch/' . $value);
+    }
 }

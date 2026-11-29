@@ -6,7 +6,7 @@
     <div class="cart-page">
         <div class="cart-top">
             <h1 class="page-title">Корзина</h1>
-            <a href="{{ route('profile.edit') }}" class="back-link">Вернуться в профиль →</a>
+            <a href="{{ route('dashboard') }}" class="back-link">Вернуться в профиль →</a>
         </div>
 
         @include('partials.cart-tabs', ['active' => 'cart'])
@@ -17,8 +17,7 @@
                 <div class="cart-list">
                     @foreach($items as $item)
                         <div class="cart-item">
-                            <img src="{{ asset('images/' . $item->product->image_url) }}"
-                                 alt="{{ $item->product->name }}">
+                            <img src="{{ $item->product->image_url }}" alt="{{ $item->product->name }}">
 
                             <div class="cart-item-info">
                                 <p class="cart-item-name">{{ $item->product->name }}</p>

@@ -76,6 +76,7 @@
 
 .product-desc-full {
     line-height: 1.6;
+    white-space: pre-line;
 }
 
 .reviews-block {
