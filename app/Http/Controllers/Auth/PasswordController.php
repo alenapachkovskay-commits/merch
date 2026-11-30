@@ -17,7 +17,20 @@ class PasswordController extends Controller
     {
         $validated = $request->validateWithBag('updatePassword', [
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', Password::defaults(), 'confirmed'],
+            'password' => [
+                'required',
+                'string',
+                'min:6',
+                'max:20',
+                'confirmed',
+                'regex:/[0-9]/',
+                'regex:/[a-zA-Z]/',
+            ],
+        ], [
+            'password.min'    => 'Пароль должен содержать минимум 6 символов',
+            'password.max'    => 'Пароль не должен превышать 20 символов',
+            'password.regex'  => 'Пароль должен содержать буквы и цифры',
+            'password.confirmed' => 'Пароли не совпадают',
         ]);
 
         $request->user()->update([

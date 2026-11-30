@@ -22,7 +22,36 @@ class ProfileController extends Controller
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $user = $request->user();
-        $data = $request->validated();
+        $request->validate([
+            'name' => [
+                'required',
+                'string',
+                'max:150',
+                'regex:/^[а-яА-ЯёЁ\s\-]+$/u',
+            ],
+            'phone' => ['required', 'string', 'regex:/^[0-9+\s\-\(\)]{10,20}$/'],
+            'email' => ['required', 'email', 'unique:users,email,' . auth()->id()],
+            'password' => [
+                'nullable',
+                'string',
+                'min:6',
+                'max:20',
+                'regex:/[0-9]/',
+                'regex:/[a-zA-Z]/',
+            ],
+            'avatar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'consent_personal' => 'accepted',
+        ], [
+            'name.regex'        => 'Имя должно содержать только русские буквы',
+            'name.max'          => 'Имя не должно превышать 150 символов',
+            'password.min'      => 'Пароль должен содержать минимум 6 символов',
+            'password.max'      => 'Пароль не должен превышать 20 символов',
+            'password.regex'    => 'Пароль должен содержать буквы и цифры',
+            'avatar.image'      => 'Аватар должен быть изображением',
+            'avatar.mimes'      => 'Допустимые форматы: JPG, PNG, WebP',
+            'avatar.max'        => 'Размер аватара не должен превышать 2 МБ',
+            'consent_personal.accepted' => 'Необходимо согласие на обработку персональных данных',
+        ]);
 
         // Загрузка аватара
         if ($request->hasFile('avatar')) {

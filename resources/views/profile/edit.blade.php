@@ -25,16 +25,20 @@
                     @endif
                 </div>
                 <label for="avatar" class="btn-avatar">выбрать новое фото</label>
-                <input type="file" id="avatar" name="avatar" accept="image/*" hidden>
+                <input type="file" id="avatar" name="avatar" accept="image/jpeg,image/png,image/webp" hidden>
                 @error('avatar')
                 <span class="form-error">{{ $message }}</span>
                 @enderror
             </div>
-
             <!-- ФИО -->
             <div class="form-group">
                 <label for="name">ФИО(полностью)*</label>
-                <input type="text" id="name" name="name" value="{{ old('name', auth()->user()->name) }}" required>
+                <input type="text" id="name" name="name"
+                       value="{{ old('name', auth()->user()->name) }}"
+                       maxlength="150"
+                       pattern="[а-яА-ЯёЁ\s\-]+"
+                       title="Только русские буквы, пробелы и дефис"
+                       required>
                 @error('name')
                 <span class="form-error">{{ $message }}</span>
                 @enderror
@@ -43,8 +47,11 @@
             <!-- Телефон (только цифры) -->
             <div class="form-group">
                 <label for="phone">Контактный телефон*</label>
-                <input type="tel" id="phone" name="phone" value="{{ old('phone', auth()->user()->phone) }}"
-                       inputmode="numeric" pattern="[0-9+]*" placeholder="+79123456789" required>
+                <input type="tel" id="phone" name="phone"
+                       value="{{ old('phone', auth()->user()->phone) }}"
+                       inputmode="numeric"
+                       pattern="[0-9+\s\-\(\)]{10,20}"
+                       placeholder="+79123456789" required>
                 @error('phone')
                 <span class="form-error">{{ $message }}</span>
                 @enderror
@@ -52,8 +59,10 @@
 
             <!-- Пароль -->
             <div class="form-group">
-                <label for="password">Изменить пароль*</label>
-                <input type="password" id="password" name="password" placeholder="Минимум 8 символов, буквы и цифры" minlength="8">
+                <label for="password">Изменить пароль</label>
+                <input type="password" id="password" name="password"
+                       placeholder="6–20 символов, буквы и цифры"
+                       minlength="6" maxlength="20">
                 @error('password')
                 <span class="form-error">{{ $message }}</span>
                 @enderror

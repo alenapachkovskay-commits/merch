@@ -26,6 +26,9 @@
 
 <main class="site-main">
     <div class="container">
+        @if(session('error'))
+            <div class="alert-error">{{ session('error') }}</div>
+        @endif
         @yield('content')
     </div>
 </main>

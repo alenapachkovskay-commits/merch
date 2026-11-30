@@ -76,14 +76,20 @@
                 </div>
 
                 <p class="form-label">Имя*</p>
-                <input type="text" name="name" class="form-input" required>
-
+                <input type="text" name="name" class="form-input" value="{{ old('name') }}" maxlength="150" required>
+                @error('name')
+                <p class="form-error">{{ $message }}</p>
+                @enderror
                 <p class="form-label">Email*</p>
-                <input type="email" name="email" class="form-input" required>
-
+                <input type="email" name="email" class="form-input" value="{{ old('email') }}" required>
+                @error('email')
+                <p class="form-error">{{ $message }}</p>
+                @enderror
                 <p class="form-label">Отзыв*</p>
-                <textarea name="text" class="form-textarea" required></textarea>
-
+                <textarea name="text" class="form-textarea" maxlength="2000" required></textarea>
+                @error('text')
+                <p class="form-error">{{ $message }}</p>
+                @enderror
                 <p class="form-label">Прикрепить фото*</p>
                 <input type="file" name="image" accept="image/*" required>
 

@@ -31,9 +31,30 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'name' => [
+                'required',
+                'string',
+                'max:150',
+                'regex:/^[а-яА-ЯёЁ\s\-]+$/u',
+            ],
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => [
+                'required',
+                'string',
+                'min:6',
+                'max:20',
+                'confirmed',
+                'regex:/[0-9]/',
+                'regex:/[a-zA-Z]/',
+            ],
+        ], [
+            'name.regex'      => 'Имя должно содержать только русские буквы',
+            'name.max'        => 'Имя не должно превышать 150 символов',
+            'email.unique'    => 'Этот email уже зарегистрирован',
+            'password.min'    => 'Пароль должен содержать минимум 6 символов',
+            'password.max'    => 'Пароль не должен превышать 20 символов',
+            'password.regex'  => 'Пароль должен содержать буквы и цифры',
+            'password.confirmed' => 'Пароли не совпадают',
         ]);
 
         $user = User::create([
