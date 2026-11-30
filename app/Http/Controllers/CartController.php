@@ -17,26 +17,12 @@ class CartController extends Controller
 
         $subtotal = $items->sum(fn($i) => $i->product->price * $i->quantity);
 
-        $discount = 0;
-        if ($code = session('promocode')) {
-            $promo = Promocode::where('code', $code)
-                ->where('is_active', true)
-                ->where(function ($q) {
-                    $q->whereNull('expires_at')
-                        ->orWhere('expires_at', '>', now());
-                })
-                ->first();
+        $appliedPromocode = session('cart_promocode_code');
+        $discountAmount = session('cart_discount_amount', 0);
 
-            if ($promo) {
-                $discount = $promo->discount_type === 'percent'
-                    ? $subtotal * $promo->discount_value / 100
-                    : min($promo->discount_value, $subtotal);
-            }
-        }
+        $total = max(0, $subtotal - $discountAmount);
 
-        $total = max(0, $subtotal - $discount);
-
-        return view('cart', compact('items', 'subtotal', 'discount', 'total'));
+        return view('cart', compact('items', 'subtotal', 'discountAmount', 'total', 'appliedPromocode'));
     }
 
     public function store(Request $request)
@@ -46,20 +32,20 @@ class CartController extends Controller
         ]);
 
         $item = CartItem::firstOrNew([
-            'user_id'  => auth()->id(),
+            'user_id'    => auth()->id(),
             'product_id' => $request->product_id,
         ]);
 
         $item->quantity = ($item->quantity ?? 0) + 1;
         $item->save();
 
-        return back()->with('success', 'Товар добавлен в корзину');
+        // Возвращаем ID созданной записи для JS
+        return response()->json(['id' => $item->id]);
     }
 
     public function update(Request $request, $id)
     {
         $item = CartItem::where('user_id', auth()->id())->findOrFail($id);
-
         $newQty = max(0, (int) $request->input('quantity', $item->quantity));
 
         if ($newQty <= 0) {
@@ -69,44 +55,79 @@ class CartController extends Controller
             $item->save();
         }
 
-        return back();
+        return response()->json($this->getCartSummary());
     }
 
     public function destroy($id)
     {
         CartItem::where('user_id', auth()->id())->findOrFail($id)->delete();
-        return back();
+        return response()->json($this->getCartSummary());
     }
 
     public function promocode(Request $request)
     {
-        $code = trim($request->input('code'));
+        $request->validate(['code' => 'required|string']);
 
-        if (!$code) {
-            session()->forget(['promocode', 'promocode_error']);
-            return back();
-        }
-
-        $promo = Promocode::where('code', $code)
+        $promocode = \App\Models\Promocode::where('code', strtoupper(trim($request->code)))
             ->where('is_active', true)
             ->where(function ($q) {
-                $q->whereNull('expires_at')
-                    ->orWhere('expires_at', '>', now());
+                $q->whereNull('expires_at')->orWhere('expires_at', '>=', now());
             })
             ->where(function ($q) {
-                $q->whereNull('usage_limit')
-                    ->orWhere('used_count', '<', DB::raw('usage_limit'));
+                $q->whereNull('usage_limit')->orWhereRaw('used_count < usage_limit');
             })
             ->first();
 
-        if ($promo) {
-            session(['promocode' => $code]);
-            session()->forget('promocode_error');
-        } else {
-            session()->forget('promocode');
-            session(['promocode_error' => 'Промокод недействителен']);
+        if (!$promocode) {
+            return response()->json(['error' => 'Промокод не найден, неактивен или исчерпан'], 422);
         }
 
-        return back();
+        // Считаем корзину
+        $items = \App\Models\CartItem::where('user_id', auth()->id())->with('product')->get();
+        $subtotal = $items->sum(fn($i) => $i->product->price * $i->quantity);
+
+        // Считаем скидку в зависимости от типа
+        if ($promocode->discount_type === 'percent') {
+            $discount = round($subtotal * $promocode->discount_value / 100);
+        } else {
+            $discount = $promocode->discount_value; // фиксированная сумма
+        }
+
+        $discount = min($discount, $subtotal); // скидка не больше суммы
+        $total = $subtotal - $discount;
+
+        // Сохраняем в сессию
+        session([
+            'cart_promocode_id' => $promocode->id,
+            'cart_discount_type' => $promocode->discount_type,
+            'cart_discount_value' => $promocode->discount_value,
+            'cart_discount_amount' => $discount,
+            'cart_promocode_code' => $promocode->code,
+        ]);
+
+        return response()->json([
+            'totalCount' => $items->sum('quantity'),
+            'subtotal' => number_format($subtotal, 0),
+            'discount' => number_format($discount, 0),
+            'total' => number_format($total, 0),
+        ]);
+    }
+
+// Вспомогательный метод для получения итогов
+    private function getCartSummary()
+    {
+        $items = CartItem::where('user_id', auth()->id())->with('product')->get();
+        $subtotal = $items->sum(fn($i) => $i->product->price * $i->quantity);
+        $totalCount = $items->sum('quantity');
+
+        $discount = session('cart_discount_amount', 0);
+        $total = max(0, $subtotal - $discount);
+
+        return [
+            'totalCount' => $totalCount,
+            'subtotal' => number_format($subtotal, 0),
+            'discount' => number_format($discount, 0),
+            'total' => number_format($total, 0),
+        ];
     }
 }

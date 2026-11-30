@@ -10,7 +10,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 30px;
     padding-bottom: 10px;
 }
 
@@ -229,7 +229,7 @@
 
 /* ===== ОТЗЫВЫ ===== */
 .reviews-block {
-    max-width: 700px;
+    max-width: 40%;
     margin-top: 30px;
 }
 
@@ -257,6 +257,7 @@
     font-weight: bold;
     color: #F8E3A2;
     margin: 0 0 6px;
+    font-family: "Comic Sans MS";
 }
 
 .stars {
@@ -268,12 +269,14 @@
     color: #F8E3A2;
     margin: 0 0 8px;
     line-height: 1.4;
+    font-family: "Comic Sans MS";
 }
 
 .review-date {
     font-size: 12px;
     opacity: 0.7;
     margin: 0;
+    font-family: "Comic Sans MS";
 }
 
 .no-reviews {
@@ -286,11 +289,11 @@
     background: #F8E3A2;
     color: #142E46;
     border: none;
-    padding: 10px 20px;
+    padding: 8px 10px;
     border-radius: 10px;
     cursor: pointer;
     font-family: 'PenguinAttack', sans-serif;
-    font-size: 16px;
+    font-size: 22px;
     margin: 10px 0;
     transition: background-color 0.2s;
 }
@@ -302,7 +305,7 @@
 
 .btn-submit-review {
     width: 100%;
-    padding: 12px;
+    padding: 8px 10px;
     margin-top: 15px;
 }
 
@@ -313,7 +316,8 @@
 .form-label {
     margin: 12px 0 5px;
     color: #F8E3A2;
-    font-size: 16px;
+    font-size: 20px;
+    letter-spacing: 4%;
 }
 
 .form-input,
@@ -367,7 +371,7 @@
 }
 
 .star-rating .star {
-    font-size: 28px;
+    font-size: 45px;
     cursor: pointer;
     color: rgba(248, 227, 162, 0.3);
     transition: color 0.15s;
@@ -380,8 +384,8 @@
 .moderation-note {
     font-size: 12px;
     opacity: 0.7;
-    margin-top: 10px;
     color: #F8E3A2;
+    font-family: "Comic Sans MS";
 }
 
 /* Адаптив */

@@ -16,7 +16,7 @@
                 <!-- Список товаров -->
                 <div class="cart-list">
                     @foreach($items as $item)
-                        <div class="cart-item">
+                        <div class="cart-item" id="cart-item-{{ $item->id }}">
                             <img src="{{ $item->product->image_url }}" alt="{{ $item->product->name }}">
 
                             <div class="cart-item-info">
@@ -24,54 +24,52 @@
                                 <p class="cart-item-unit">{{ number_format($item->product->price, 0) }} ₽/шт</p>
                             </div>
 
-                            <form method="POST" action="{{ route('cart.update', $item->id) }}" class="qty-form">
-                                @csrf @method('PATCH')
-                                <button type="submit" name="quantity" value="{{ $item->quantity - 1 }}"
-                                        class="qty-btn" {{ $item->quantity <= 1 ? 'disabled' : '' }}>−</button>
-                                <span class="qty-value">{{ $item->quantity }}</span>
-                                <button type="submit" name="quantity" value="{{ $item->quantity + 1 }}"
-                                        class="qty-btn">+</button>
-                            </form>
+                            <div class="qty-form">
+                                <button type="button" class="qty-btn"
+                                        onclick="changeCartQty({{ $item->id }}, -1)"
+                                    {{ $item->quantity <= 1 ? 'disabled' : '' }}>−</button>
+                                <span class="qty-value" id="qty-{{ $item->id }}">{{ $item->quantity }}</span>
+                                <button type="button" class="qty-btn"
+                                        onclick="changeCartQty({{ $item->id }}, 1)">+</button>
+                            </div>
 
-                            <p class="cart-item-total">{{ number_format($item->product->price * $item->quantity, 0) }} ₽</p>
+                            <p class="cart-item-total" id="total-{{ $item->id }}">
+                                {{ number_format($item->product->price * $item->quantity, 0) }} ₽
+                            </p>
 
-                            <form method="POST" action="{{ route('cart.destroy', $item->id) }}">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="remove-btn" aria-label="Удалить">✕</button>
-                            </form>
+                            <button type="button" class="remove-btn" aria-label="Удалить"
+                                    onclick="removeCartItem({{ $item->id }})">✕</button>
                         </div>
                     @endforeach
                 </div>
 
                 <!-- Сайдбар -->
                 <div class="cart-sidebar">
-                    <form method="POST" action="{{ route('cart.promocode') }}" class="promocode-box">
-                        @csrf
+                    <div class="promocode-box">
                         <p class="promocode-label">Введите промокод</p>
                         <div class="promocode-row">
-                            <input type="text" name="code" value="{{ session('promocode') }}"
+                            <input type="text" id="promocodeInput" name="code"
+                                   value="{{ session('cart_promocode_code') ?? '' }}"
                                    class="promocode-input" placeholder="Промокод">
-                            <button type="submit" class="promocode-btn">✓</button>
+                            <button type="button" class="promocode-btn" onclick="applyPromocode()">✓</button>
                         </div>
-                        @if(session('promocode_error'))
-                            <p class="promocode-error">{{ session('promocode_error') }}</p>
-                        @endif
-                    </form>
+                        <p id="promocodeError" class="promocode-error"></p>
+                    </div>
 
                     <div class="cart-summary">
                         <p class="summary-row">
-                            <span>Товары ({{ $items->sum('quantity') }})</span>
-                            <span>{{ number_format($subtotal, 0) }} ₽</span>
+                            <span>Товары (<span id="summaryCount">{{ $items->sum('quantity') }}</span>)</span>
+                            <span id="summarySubtotal">{{ number_format($subtotal, 0) }} ₽</span>
                         </p>
-                        @if($discount > 0)
-                            <p class="summary-row discount-row">
-                                <span>Скидка</span>
-                                <span>−{{ number_format($discount, 0) }} ₽</span>
-                            </p>
-                        @endif
+
+                        <p class="summary-row discount-row" id="discountRow" {{ $discountAmount > 0 ? '' : 'style=display:none' }}>
+                            <span id="discountLabel">Скидка по промокоду {{ $appliedPromocode }}</span>
+                            <span id="summaryDiscount">−{{ number_format($discountAmount, 0) }} ₽</span>
+                        </p>
+
                         <p class="summary-row total-row">
                             <span>Итого:</span>
-                            <span>{{ number_format($total, 0) }} ₽</span>
+                            <span id="summaryTotal">{{ number_format($total, 0) }} ₽</span>
                         </p>
                         <a href="#" class="btn-checkout">Оформить заказ</a>
                     </div>
@@ -83,3 +81,110 @@
         @endif
     </div>
 @endsection
+@push('scripts')
+    <script>
+        const csrfToken = '{{ csrf_token() }}';
+
+        // Изменение количества
+        function changeCartQty(itemId, delta) {
+            const qtyEl = document.getElementById('qty-' + itemId);
+            const current = parseInt(qtyEl.textContent);
+            const newQty = current + delta;
+
+            if (newQty <= 0) {
+                removeCartItem(itemId);
+                return;
+            }
+
+            const unitPrice = parseInt(
+                document.querySelector('#cart-item-' + itemId + ' .cart-item-unit')
+                    .textContent.replace(/\D/g, '')
+            );
+            document.getElementById('total-' + itemId).textContent =
+                unitPrice.toLocaleString('ru-RU') + ' ₽';
+
+            fetch('/cart/' + itemId, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ quantity: newQty })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    qtyEl.textContent = newQty;
+                    updateSummary(data);
+                });
+        }
+
+        // Удаление товара
+        function removeCartItem(itemId) {
+            fetch('/cart/' + itemId, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json'
+                }
+            })
+                .then(r => r.json())
+                .then(data => {
+                    const el = document.getElementById('cart-item-' + itemId);
+                    if (el) el.remove();
+                    updateSummary(data);
+
+                    if (data.totalCount === 0) {
+                        location.reload();
+                    }
+                });
+        }
+
+        // Промокод
+        function applyPromocode() {
+            const code = document.getElementById('promocodeInput').value;
+            const errorEl = document.getElementById('promocodeError');
+
+            fetch('/cart/promocode', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ code: code })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.error) {
+                        errorEl.textContent = data.error;
+                        errorEl.style.display = 'block';
+                    } else {
+                        errorEl.style.display = 'none';
+                        updateSummary(data, code);
+                    }
+                });
+        }
+
+        function updateSummary(data, promocode = null) {
+            document.getElementById('summaryCount').textContent = data.totalCount;
+            document.getElementById('summarySubtotal').textContent = data.subtotal + ' ₽';
+            document.getElementById('summaryTotal').textContent = data.total + ' ₽';
+
+            const discountNum = parseFloat(String(data.discount).replace(/,/g, ''));
+            const discountRow = document.getElementById('discountRow');
+
+            if (discountNum > 0) {
+                const code = promocode || document.getElementById('promocodeInput').value;
+                document.getElementById('discountLabel').textContent =
+                    'Скидка по промокоду ' + code;
+                document.getElementById('summaryDiscount').textContent = '−' + data.discount + ' ₽';
+                discountRow.style.display = 'flex';
+            } else {
+                discountRow.style.display = 'none';
+            }
+        }
+
+    </script>
+@endpush

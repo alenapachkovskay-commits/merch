@@ -6,9 +6,10 @@
     <title>@yield('title', 'Yong.lixx')</title>
     <!-- Подключаем ТВОЙ CSS вместо Vite -->
     <link rel="stylesheet" href="{{ asset('css/merch.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/product.css') }}">
+
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/product.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('css/cart.css') }}">
 

@@ -84,7 +84,7 @@
                 <p class="form-label">Отзыв*</p>
                 <textarea name="text" class="form-textarea" required></textarea>
 
-                <p class="form-label">Прикрепить фото</p>
+                <p class="form-label">Прикрепить фото*</p>
                 <input type="file" name="image" accept="image/*" required>
 
                 <button type="submit" class="btn-submit-review">Оставить отзыв</button>
@@ -105,18 +105,14 @@
         // ===== Звёзды рейтинга =====
         const stars = document.querySelectorAll('.star');
         const ratingInput = document.getElementById('ratingInput');
-
-        // Инициализация: все 5 звёзд золотые по умолчанию
         stars.forEach(st => st.classList.toggle('filled', st.dataset.value <= ratingInput.value));
-
-        // Клик по звезде
         stars.forEach(s => s.addEventListener('click', () => {
             const v = s.dataset.value;
             ratingInput.value = v;
             stars.forEach(st => st.classList.toggle('filled', st.dataset.value <= v));
         }));
 
-        // ===== Счётчик корзины =====
+        // ===== Счётчик корзины БЕЗ перезагрузки =====
         function changeQty(itemId, delta) {
             const el = document.getElementById('qty-' + itemId);
             const current = parseInt(el.dataset.qty);
@@ -129,7 +125,25 @@
                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
                 body: JSON.stringify({ quantity: newQty })
-            }).then(() => location.reload());
+            })
+                .then(() => {
+                    if (newQty <= 0) {
+                        // Товар удалён из корзины — заменяем счётчик на кнопку "В корзину"
+                        const counter = el.closest('.cart-counter');
+                        counter.outerHTML = `
+                    <form method="POST" action="{{ route('cart.store') }}" id="addToCartForm">
+                        @csrf
+                        <input type="hidden" name="product_id" value="{{ $product->id }}">
+                        <button type="submit" class="btn-cart">В корзину</button>
+                    </form>
+                `;
+                        bindAddToCart();
+                    } else {
+                        // Обновляем текст и data-qty
+                        el.textContent = 'В корзине ' + newQty + ' шт';
+                        el.dataset.qty = newQty;
+                    }
+                });
         }
 
         // ===== Избранное =====
@@ -152,7 +166,6 @@
         const desc = document.getElementById('productDesc');
         const toggleBtn = document.getElementById('toggleDesc');
         if (desc && toggleBtn) {
-            // показываем кнопку только если текст реально обрезан
             if (desc.scrollHeight > desc.clientHeight) {
                 toggleBtn.style.display = 'inline-block';
             }
@@ -162,20 +175,33 @@
             });
         }
 
-        // ===== Форма "В корзину" =====
-        const form = document.getElementById('addToCartForm');
-        if (form) {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                fetch(this.action, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    body: JSON.stringify({ product_id: {{ $product->id }} })
-                }).then(() => location.reload());
-            });
+        // ===== Форма "В корзину" БЕЗ перезагрузки =====
+        function bindAddToCart() {
+            const form = document.getElementById('addToCartForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    fetch(this.action, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({ product_id: {{ $product->id }} })
+                    })
+                        .then(() => {
+                            // Заменяем кнопку на счётчик "В корзине 1 шт"
+                            form.outerHTML = `
+                        <div class="cart-counter">
+                            <button type="button" class="counter-btn" onclick="changeQty({{ $cartItem ? $cartItem->id : 'NEW' }}, -1)">−</button>
+                            <span class="counter-text" id="qty-PLACEHOLDER" data-qty="1">В корзине 1 шт</span>
+                            <button type="button" class="counter-btn" onclick="changeQty({{ $cartItem ? $cartItem->id : 'NEW' }}, 1)">+</button>
+                        </div>
+                    `;
+                        });
+                });
+            }
         }
+        bindAddToCart();
     </script>
 @endpush

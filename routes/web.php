@@ -15,7 +15,7 @@ use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\DownloadController as AdminDownloadController;
-
+use App\Http\Controllers\Admin\PromocodeController as AdminPromocodeController;
 //  ГЛАВНАЯ СТРАНИЦА
 Route::get('/', function () {
     return view('home');
@@ -49,9 +49,10 @@ Route::middleware('auth')->group(function () {
     // Корзина
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
     Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
+    Route::post('/cart/promocode', [CartController::class, 'promocode'])->name('cart.promocode');
+    Route::post('/cart/promocode/remove', [CartController::class, 'removePromocode'])->name('cart.promocode.remove');
     Route::patch('/cart/{id}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
-    Route::post('/cart/promocode', [CartController::class, 'promocode'])->name('cart.promocode');
     // Избранное
     Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/favorites/toggle', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
@@ -64,5 +65,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('reviews', AdminReviewController::class)->only(['index', 'edit', 'update', 'destroy']);
     Route::resource('orders', AdminOrderController::class)->only(['index', 'show', 'edit', 'update']);
     Route::resource('downloads', AdminDownloadController::class);
+    Route::resource('promocodes', AdminPromocodeController::class);
 });
 require __DIR__ . '/auth.php';
