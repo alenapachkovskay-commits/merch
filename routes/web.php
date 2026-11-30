@@ -33,7 +33,9 @@ Route::get('/portfolio', function () {
 Route::get('/merch', [MerchController::class, 'index'])->name('merch');
 
 Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.show');
-Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])
+    ->middleware('throttle:reviews')
+    ->name('reviews.store');
 // Dashboard (оставляем для админки/личного кабинета)
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
@@ -49,7 +51,9 @@ Route::middleware('auth')->group(function () {
     // Корзина
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
     Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
-    Route::post('/cart/promocode', [CartController::class, 'promocode'])->name('cart.promocode');
+    Route::post('/cart/promocode', [CartController::class, 'promocode'])
+        ->middleware('throttle:promocode')
+        ->name('cart.promocode');
     Route::post('/cart/promocode/remove', [CartController::class, 'removePromocode'])->name('cart.promocode.remove');
     Route::patch('/cart/{id}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
