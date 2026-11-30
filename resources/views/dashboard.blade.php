@@ -6,7 +6,7 @@
     <div class="dashboard-page">
         <div class="dashboard-header">
             <h1 class="page-title">Акаунт</h1>
-            <div style="display: flex; gap: 15px; align-items: center;">
+            <div style="display: flex; gap: 25px; align-items: center; font-family: 'Comic Sans MS'">
                 @if(auth()->user()->role === 'admin')
                     <a href="{{ route('admin.dashboard') }}" class="btn-admin">Админ-панель</a>
                 @endif

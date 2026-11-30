@@ -1,125 +1,309 @@
+/* ===== СТРАНИЦА ТОВАРА ===== */
+/* ФОН НЕ задаём — единый фон от .site-main, как на мерче/корзине/профиле */
 .product-page {
-    background: #142E46;
-    min-height: 100vh;
-    padding: 40px;
+    padding: 10px 0 40px 0;
     color: #F8E3A2;
+    font-family: 'PenguinAttack', sans-serif;
+}
+
+.product-page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 10px;
 }
 
 .product-page-title {
     font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
     font-size: 28px;
-    margin-bottom: 30px;
+    color: #F8E3A2;
+    margin: 0;
 }
+
 .back-btn {
-    display: inline-block;
     color: #F8E3A2;
     text-decoration: none;
-    margin-bottom: 20px;
-    font-size: 16px;
-    transition: opacity 0.2s;
+    font-size: 20px;
+    transition: color 0.2s;
+    letter-spacing: 4%;
 }
+
 .back-btn:hover {
-    opacity: 0.7;
+    color: #E9C46D;
 }
+
+/* ===== ВЕРХНИЙ БЛОК: ФОТО + ИНФО ===== */
 .product-top {
     display: flex;
     gap: 40px;
-    margin-bottom: 40px;
+    align-items: flex-start;
+}
+
+.product-photo {
+    width: 40%;
+    flex-shrink: 0;
 }
 
 .product-photo img {
-    width: 300px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 5px solid #F8E3A2;
     border-radius: 10px;
+    display: block;
+}
+
+.product-side {
+    flex: 1;
+    min-width: 0;
 }
 
 .product-title {
-    font-size: 20px;
-    margin-bottom: 20px;
+    font-size: 28px;
+    color: #F8E3A2;
+    margin: 0 0 20px;
+    line-height: 1.3;
+    font-weight: normal;
+    letter-spacing: 2%;
 }
 
 .product-price-big {
-    font-size: 28px;
-    margin-bottom: 20px;
+    font-size: 30px;
+    color: #F8E3A2;
+    margin: 0 0 20px;
 }
 
+/* ===== КНОПКИ ДЕЙСТВИЙ ===== */
 .product-actions {
     display: flex;
     gap: 15px;
     margin-bottom: 25px;
+    align-items: center;
 }
 
+/* Кнопка "В корзину" — та же высота и скругление, что у btn-fav */
 .btn-cart {
     background: #F8E3A2;
     color: #142E46;
     border: none;
-    padding: 12px 40px;
-    border-radius: 8px;
+    height: 44px;
+    padding: 0 30px;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 18px;
+    font-family: 'PenguinAttack', sans-serif;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 240px;
 }
 
+.btn-cart:hover,
+.btn-cart:active {
+    background: #E9C46D;
+}
+
+/* Счётчик количества */
+.cart-counter {
+    display: flex;
+    align-items: stretch;
+    background: #F8E3A2;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 240px;
+    height: 44px;
+}
+
+.counter-btn {
+    background: #F8E3A2;
+    border: none;
+    color: #142E46;
+    font-size: 22px;
+    width: 44px;
+    cursor: pointer;
+    font-family: 'PenguinAttack', sans-serif;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.counter-btn:first-child {
+    border-right: 1px solid rgba(20, 46, 70, 0.25);
+}
+
+.counter-btn:last-child {
+    border-left: 1px solid rgba(20, 46, 70, 0.25);
+}
+
+.counter-btn:hover {
+    background: #E9C46D;
+}
+
+.counter-text {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 16px;
+    font-size: 18px;
+    color: #142E46;
+    line-height: 1.2;
+}
+
+/* Кнопка избранного */
 .btn-fav {
     background: #F8E3A2;
-    color: #142E46;
     border: none;
     width: 48px;
     height: 44px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    padding: 0;
 }
 
+.btn-fav:hover {
+    background: #E9C46D;
+}
+
+.btn-fav svg {
+    width: 24px;
+    height: 24px;
+    color: #142E46;
+    display: block;
+}
+
+.btn-fav .heart-outline { display: block; }
+.btn-fav .heart-filled { display: none; }
+.btn-fav.active .heart-outline { display: none; }
+.btn-fav.active .heart-filled { display: block; }
+
+/* ===== ОПИСАНИЕ ===== */
 .section-title {
     font-size: 22px;
+    color: #F8E3A2;
     margin: 25px 0 15px;
+    font-weight: normal;
+    letter-spacing: 4%;
 }
 
 .product-desc-full {
     line-height: 1.6;
     white-space: pre-line;
+    color: #F8E3A2;
+    margin: 0;
+    font-family: "Comic Sans MS";
+    font-size: 14px;
 }
 
+.product-desc-full.collapsed {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.btn-read-more {
+    background: none;
+    border: none;
+    color: #E9C46D;
+    font-family: "Comic Sans MS";
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 8px;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.btn-read-more:hover {
+    color: #F8E3A2;
+}
+
+/* ===== ОТЗЫВЫ ===== */
 .reviews-block {
     max-width: 700px;
+    margin-top: 30px;
 }
 
 .review-item {
+    display: flex;
+    gap: 15px;
     margin-bottom: 20px;
     padding-bottom: 15px;
-    border-bottom: 1px solid rgba(248, 227, 162, .2);
-}
-
-.review-author {
-    font-weight: bold;
-}
-
-.stars {
-    color: #E9C46D;
+    border-bottom: 1px solid rgba(248, 227, 162, 0.2);
 }
 
 .review-photo {
     width: 80px;
-    margin: 10px 0;
+    height: 80px;
+    object-fit: cover;
     border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.review-content {
+    flex: 1;
+}
+
+.review-author {
+    font-weight: bold;
+    color: #F8E3A2;
+    margin: 0 0 6px;
+}
+
+.stars {
+    color: #E9C46D;
+    margin-left: 8px;
+}
+
+.review-text {
+    color: #F8E3A2;
+    margin: 0 0 8px;
+    line-height: 1.4;
 }
 
 .review-date {
     font-size: 12px;
-    opacity: .7;
+    opacity: 0.7;
+    margin: 0;
 }
 
 .no-reviews {
-    opacity: .7;
+    opacity: 0.7;
 }
 
-.btn-write-review, .btn-submit-review {
+/* ===== ФОРМА ОТЗЫВА ===== */
+.btn-write-review,
+.btn-submit-review {
     background: #F8E3A2;
     color: #142E46;
     border: none;
     padding: 10px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 16px;
     margin: 10px 0;
+    transition: background-color 0.2s;
+}
+
+.btn-write-review:hover,
+.btn-submit-review:hover {
+    background: #E9C46D;
+}
+
+.btn-submit-review {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
 }
 
 #reviewForm {
@@ -128,26 +312,65 @@
 
 .form-label {
     margin: 12px 0 5px;
+    color: #F8E3A2;
+    font-size: 16px;
 }
 
-.form-input, .form-textarea {
+.form-input,
+.form-textarea {
     width: 100%;
-    padding: 10px;
-    border-radius: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
     border: none;
     background: #F8E3A2;
     color: #142E46;
-    font-family: inherit;
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: background-color 0.2s;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: #5A6C88;
+}
+
+/* Фокус — без бордера и outline */
+.form-input:focus,
+.form-textarea:focus,
+.form-input:focus-visible,
+.form-textarea:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FBF0CF;
+}
+
+/* Убираем браузерный бордер при автозаполнении */
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #FBF0CF inset;
+    border: none;
+    outline: none;
 }
 
 .form-textarea {
     min-height: 80px;
+    resize: vertical;
+}
+
+/* Звёзды рейтинга */
+.star-rating {
+    display: flex;
+    gap: 4px;
 }
 
 .star-rating .star {
     font-size: 28px;
     cursor: pointer;
-    color: rgba(248, 227, 162, .3);
+    color: rgba(248, 227, 162, 0.3);
+    transition: color 0.15s;
 }
 
 .star-rating .star.filled {
@@ -156,41 +379,13 @@
 
 .moderation-note {
     font-size: 12px;
-    opacity: .7;
+    opacity: 0.7;
     margin-top: 10px;
+    color: #F8E3A2;
 }
-.cart-counter {
-    display: flex;
-    align-items: center;
-    background: #F8E3A2;
-    border-radius: 10px;
-    overflow: hidden;
-}
-.counter-btn {
-    background: #F8E3A2;
-    border: none;
-    color: #142E46;
-    font-size: 20px;
-    width: 44px;
-    height: 44px;
-    cursor: pointer;
-}
-.cart-counter span {
-    padding: 0 20px;
-    font-size: 16px;
-    color: #142E46;
-    font-weight: bold;
-}
-.btn-fav {
-    background: #F8E3A2;
-    color: #142E46;
-    border: none;
-    width: 48px;
-    height: 44px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 20px;
-}
-.btn-fav.active {
-    color: #ff4d4d;
+
+/* Адаптив */
+@media (max-width: 700px) {
+    .product-top { flex-direction: column; }
+    .product-photo img { width: 100%; max-width: 300px; }
 }

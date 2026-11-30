@@ -2,8 +2,11 @@
 
 @section('content')
     <div class="product-page">
-        <h1 class="product-page-title">Карточка товара</h1>
-        <a href="{{ route('merch') }}" class="back-btn">← Назад к мерчу</a>
+        <div class="product-page-header">
+            <h1 class="product-page-title">Карточка товара</h1>
+            <a href="{{ route('merch') }}" class="back-btn">Назад к мерчу →</a>
+        </div>
+
         <div class="product-top">
             <div class="product-photo">
                 <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
@@ -16,9 +19,11 @@
                 <div class="product-actions">
                     @if($cartItem)
                         <div class="cart-counter">
-                            <button class="counter-btn" onclick="changeQty({{ $cartItem->id }}, -1)">−</button>
-                            <span id="qty-{{ $cartItem->id }}">{{ $cartItem->quantity }}</span>
-                            <button class="counter-btn" onclick="changeQty({{ $cartItem->id }}, 1)">+</button>
+                            <button type="button" class="counter-btn" onclick="changeQty({{ $cartItem->id }}, -1)">−</button>
+                            <span class="counter-text" id="qty-{{ $cartItem->id }}" data-qty="{{ $cartItem->quantity }}">
+                                В корзине {{ $cartItem->quantity }} шт
+                            </span>
+                            <button type="button" class="counter-btn" onclick="changeQty({{ $cartItem->id }}, 1)">+</button>
                         </div>
                     @else
                         <form method="POST" action="{{ route('cart.store') }}" id="addToCartForm">
@@ -28,13 +33,15 @@
                         </form>
                     @endif
 
-                    <button class="btn-fav {{ $isFavorite ? 'active' : '' }}" data-product="{{ $product->id }}">
-                        ♥
+                    <button class="btn-fav {{ $isFavorite ? 'active' : '' }}" data-product="{{ $product->id }}" type="button">
+                        <svg class="heart-outline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <svg class="heart-filled" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                     </button>
                 </div>
 
                 <h3 class="section-title">Описание</h3>
-                <p class="product-desc-full">{{ $product->description }}</p>
+                <p class="product-desc-full collapsed" id="productDesc">{{ $product->description }}</p>
+                <button type="button" class="btn-read-more" id="toggleDesc" style="display:none;">Читать дальше</button>
             </div>
         </div>
 
@@ -43,12 +50,14 @@
 
             @forelse($product->reviews as $rev)
                 <div class="review-item">
-                    <p class="review-author">{{ $rev->name }} <span class="stars">★ {{ $rev->rating }}</span></p>
-                    <p class="review-text">{{ $rev->text }}</p>
                     @if($rev->image_url)
                         <img src="{{ asset('storage/' . $rev->image_url) }}" class="review-photo" alt="фото">
                     @endif
-                    <p class="review-date">{{ $rev->created_at->format('d.m.Y H:i') }}</p>
+                    <div class="review-content">
+                        <p class="review-author">{{ $rev->name }} <span class="stars">★ {{ $rev->rating }}</span></p>
+                        <p class="review-text">{{ $rev->text }}</p>
+                        <p class="review-date">{{ $rev->created_at->format('d.m.Y H:i') }}</p>
+                    </div>
                 </div>
             @empty
                 <p class="no-reviews">Отзывов ещё никто не оставил</p>
@@ -87,33 +96,43 @@
 
 @push('scripts')
     <script>
-        // раскрытие формы
+        // ===== Раскрытие формы отзыва =====
         document.getElementById('toggleReviewForm').addEventListener('click', function() {
             const f = document.getElementById('reviewForm');
             f.style.display = f.style.display === 'none' ? 'block' : 'none';
         });
 
-        // звёзды рейтинга
+        // ===== Звёзды рейтинга =====
         const stars = document.querySelectorAll('.star');
         const ratingInput = document.getElementById('ratingInput');
+
+        // Инициализация: все 5 звёзд золотые по умолчанию
+        stars.forEach(st => st.classList.toggle('filled', st.dataset.value <= ratingInput.value));
+
+        // Клик по звезде
         stars.forEach(s => s.addEventListener('click', () => {
             const v = s.dataset.value;
             ratingInput.value = v;
             stars.forEach(st => st.classList.toggle('filled', st.dataset.value <= v));
         }));
-        // Счётчик корзины
+
+        // ===== Счётчик корзины =====
         function changeQty(itemId, delta) {
+            const el = document.getElementById('qty-' + itemId);
+            const current = parseInt(el.dataset.qty);
+            const newQty = current + delta;
+
             fetch('{{ url("cart") }}/' + itemId, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
-                body: JSON.stringify({ quantity: delta > 0 ? parseInt(document.getElementById('qty-' + itemId).innerText) + 1 : parseInt(document.getElementById('qty-' + itemId).innerText) - 1 })
+                body: JSON.stringify({ quantity: newQty })
             }).then(() => location.reload());
         }
 
-        // Избранное
+        // ===== Избранное =====
         document.querySelectorAll('.btn-fav').forEach(btn => {
             btn.addEventListener('click', function() {
                 fetch('{{ route("favorites.toggle") }}', {
@@ -129,7 +148,21 @@
             });
         });
 
-        // Форма "В корзину" → после добавления перезагружаем страницу
+        // ===== Сворачивание описания =====
+        const desc = document.getElementById('productDesc');
+        const toggleBtn = document.getElementById('toggleDesc');
+        if (desc && toggleBtn) {
+            // показываем кнопку только если текст реально обрезан
+            if (desc.scrollHeight > desc.clientHeight) {
+                toggleBtn.style.display = 'inline-block';
+            }
+            toggleBtn.addEventListener('click', function () {
+                const isCollapsed = desc.classList.toggle('collapsed');
+                this.textContent = isCollapsed ? 'Читать дальше' : 'Свернуть';
+            });
+        }
+
+        // ===== Форма "В корзину" =====
         const form = document.getElementById('addToCartForm');
         if (form) {
             form.addEventListener('submit', function(e) {

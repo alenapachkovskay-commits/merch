@@ -60,12 +60,14 @@ body {
     height: 65px; /* подбери под свой SVG соцсетей */
     width: auto;
 }
+
 .header-avatar {
     width: 28px;
     height: 28px;
     border-radius: 50%;
     object-fit: cover;
 }
+
 .profile-icon img {
     height: 60px; /* подбери под свой SVG соцсетей */
     width: auto;
@@ -738,6 +740,7 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
 /* ===== СТРАНИЦА ОБО МНЕ ===== */
 .about-page {
     padding: 60px 0;
@@ -1076,8 +1079,27 @@ body {
     right: 60px;
 }
 
+@media (max-width: 1200px) {
+    .tagline {
+        display: none;
+    }
+    .header-nav a{
+        font-size: 25px;
+    }
+    .header-nav {
+        gap: 25px;
+    }
+}
+
 /* --- Адаптив для страницы портфолио --- */
 @media (max-width: 900px) {
+    .header-nav a{
+        font-size: 20px;
+    }
+    .header-nav {
+        gap: 15px;
+    }
+
     .portfolio-grid-page {
         grid-template-columns: repeat(2, 1fr);
     }
