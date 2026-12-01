@@ -1,84 +1,562 @@
 /* Страница оформления */
-.checkout-page { max-width: 1100px; margin: 0 auto; padding: 20px; color: #142E46; }
-.checkout-header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-.back-link { color: #142E46; text-decoration: none; font-size: 14px; }
-.back-link:hover { text-decoration: underline; }
-.page-title { font-size: 32px; margin: 0; }
-
-.checkout-layout { display: grid; grid-template-columns: 1fr 380px; gap: 25px; align-items: start; }
-.checkout-user-info { background: #F8E3A2; padding: 12px; border-radius: 8px; margin-bottom: 15px; }
-
-.checkout-section { background: #F8E3A2; padding: 20px; border-radius: 12px; margin-bottom: 15px; }
-.section-title { font-size: 22px; margin: 0 0 15px; }
-
-.radio-card { display: flex; gap: 12px; padding: 12px; border: 2px solid transparent; border-radius: 8px; cursor: pointer; margin-bottom: 10px; background: rgba(20,46,70,.05); }
-.radio-card:hover { border-color: #142E46; }
-.radio-card input[type="radio"] { margin-top: 4px; }
-.radio-card-title { font-weight: bold; margin: 0 0 4px; }
-.radio-card-price { float: right; color: #2A669E; }
-.radio-card-desc { font-size: 13px; opacity: .8; margin: 0; }
-
-.form-group { margin-top: 15px; }
-.form-group label { display: block; margin-bottom: 6px; font-weight: bold; }
-.form-group input, .form-group textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #142E46; background: #fff; font-family: inherit; }
-.form-error { color: #c0392b; font-size: 13px; margin-top: 4px; display: block; }
-
-.consent-block .checkbox-label { display: flex; gap: 8px; align-items: flex-start; }
-
-.checkout-sidebar { position: sticky; top: 20px; }
-.checkout-items { background: #F8E3A2; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
-.checkout-item { display: grid; grid-template-columns: 50px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(20,46,70,.2); }
-.checkout-item:last-child { border-bottom: none; }
-.checkout-item img { width: 50px; height: 50px; object-fit: cover; border-radius: 6px; }
-.checkout-item-name { margin: 0; font-size: 14px; }
-.checkout-item-qty { margin: 0; font-size: 12px; opacity: .7; }
-.checkout-item-price { margin: 0; font-weight: bold; }
-
-.checkout-summary { background: #F8E3A2; padding: 20px; border-radius: 12px; }
-.summary-row { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 16px; }
-.discount-row { color: #2A669E; }
-.total-row { font-size: 20px; font-weight: bold; border-top: 1px solid rgba(20,46,70,.3); padding-top: 10px; }
-.btn-confirm-order { width: 100%; margin-top: 15px; background: #E9C46D; color: #142E46; border: none; padding: 14px; border-radius: 10px; font-size: 18px; cursor: pointer; font-family: inherit; }
-.btn-confirm-order:hover { background: #F8E3A2; border: 1px solid #142E46; }
-
-/* Страница просмотра заказа */
-.order-page { max-width: 900px; margin: 0 auto; padding: 20px; color: #142E46; }
-.order-header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-.order-info-card, .order-items-card { background: #F8E3A2; padding: 25px; border-radius: 12px; margin-bottom: 20px; }
-.info-row { display: grid; grid-template-columns: 200px 1fr; gap: 15px; padding: 10px 0; border-bottom: 1px solid rgba(20,46,70,.15); }
-.info-row:last-child { border-bottom: none; }
-.info-label { font-weight: bold; opacity: .8; }
-.info-value { word-break: break-word; }
-
-.status-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 13px; margin-left: 8px; }
-.status-new, .status-unpaid { background: #fff3cd; color: #856404; }
-.status-processing, .status-shipped { background: #cfe2ff; color: #084298; }
-.status-delivered, .status-paid { background: #d4edda; color: #155724; }
-.status-refunded { background: #f8d7da; color: #721c24; }
-
-.order-table { width: 100%; border-collapse: collapse; }
-.order-table th, .order-table td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(20,46,70,.15); }
-.order-table th { background: rgba(20,46,70,.1); }
-.order-table .discount-row td { color: #2A669E; }
-.order-table tfoot td { font-size: 18px; padding-top: 15px; }
-
-.alert-success { background: #d4edda; color: #155724; padding: 12px; border-radius: 8px; margin-bottom: 15px; }
-.alert-error { background: #f8d7da; color: #721c24; padding: 12px; border-radius: 8px; margin-bottom: 15px; }
-.status-badge {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-    margin-right: 5px;
+/* ===== СТРАНИЦА ОФОРМЛЕНИЯ ЗАКАЗА ===== */
+/* ФОН НЕ задаём — единый фон от .site-main */
+.checkout-page {
+    padding: 10px 0 40px 0;
+    color: #F8E3A2;
+    font-family: 'PenguinAttack', sans-serif;
 }
 
-.status-new, .status-unpaid { background: #fff3cd; color: #856404; }
-.status-processing { background: #cfe2ff; color: #084298; }
-.status-shipped { background: #d1ecf1; color: #0c5460; }
-.status-delivered, .status-paid { background: #d4edda; color: #155724; }
-.status-cancelled, .status-refunded { background: #f8d7da; color: #721c24; }
+.checkout-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.checkout-header .page-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 32px;
+    color: #F8E3A2;
+    margin: 0;
+}
+
+.checkout-header .back-link {
+    color: #F8E3A2;
+    text-decoration: none;
+    font-size: 20px;
+    transition: color 0.2s;
+    letter-spacing: 4%;
+}
+
+.checkout-header .back-link:hover {
+    color: #E9C46D;
+}
+
+/* Ошибки валидации */
+.checkout-page .alert-error {
+    background: rgba(255, 107, 107, 0.15);
+    border: 1px solid #ff6b6b;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    color: #ff6b6b;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 14px;
+}
+
+.checkout-page .alert-error p {
+    margin: 0 0 4px;
+}
+
+.checkout-page .alert-error p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== LAYOUT: ФОРМА + САЙДБАР ===== */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 15px;
+    align-items: start;
+}
+
+/* ===== ЛЕВАЯ КОЛОНКА ===== */
+.checkout-page .checkout-user-info {
+    background: rgba(248, 227, 162, 0.10);
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: #F8E3A2;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 15px;
+}
+
+.checkout-page .checkout-user-info b {
+    color: #F8E3A2;
+}
+
+/* Секции формы — сплошные кремовые плашки */
+.checkout-page .checkout-section {
+    background: #F8E3A2;
+    color: #142E46;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.checkout-page .section-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 22px;
+    color: #142E46;
+    margin: 0 0 0px;
+}
+
+/* ===== RADIO-КАРТОЧКИ (доставка, оплата) ===== */
+.checkout-page .radio-card {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    background: rgba(20, 46, 70, 0.06);
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.checkout-page .radio-card:hover {
+    background: rgba(20, 46, 70, 0.10);
+}
+
+.checkout-page .radio-card:has(input[type="radio"]:checked) {
+    border-color: #142E46;
+    background: #FBF0CF;
+}
+
+.checkout-page .radio-card input[type="radio"] {
+    margin-top: 4px;
+    accent-color: #142E46;
+    cursor: pointer;
+}
+
+.checkout-page .radio-card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.checkout-page .radio-card-title {
+    font-family: 'Comic Sans MS', cursive;
+    font-weight: bold;
+    font-size: 16px;
+    color: #142E46;
+    margin: 0 0 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.checkout-page .radio-card-price {
+    color: #2A669E;
+    white-space: nowrap;
+}
+
+.checkout-page .radio-card-desc {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 13px;
+    opacity: 0.8;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* ===== ПОЛЯ ФОРМЫ ===== */
+.checkout-page .form-group {
+    margin-top: 10px;
+}
+
+.checkout-page .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 4%;
+    color: #142E46;
+}
+
+.checkout-page .form-group input,
+.checkout-page .form-group textarea,
+.checkout-page .form-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #142E46;
+    background: #FBF0CF;
+    color: #142E46;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: background-color 0.2s;
+}
+
+.checkout-page .form-group input::placeholder,
+.checkout-page .form-textarea::placeholder {
+    color: #5A6C88;
+}
+
+.checkout-page .form-group input:focus,
+.checkout-page .form-group textarea:focus,
+.checkout-page .form-textarea:focus,
+.checkout-page .form-group input:focus-visible,
+.checkout-page .form-textarea:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    border: 1px solid #142E46 !important;
+    background: #FBF0CF;
+}
+
+.checkout-page .form-textarea {
+    min-height: 90px;
+    resize: none;
+}
+
+.checkout-page .form-error {
+    font-family: 'Comic Sans MS', cursive;
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 4px;
+    display: block;
+}
+
+/* ===== ЧЕКБОКС СОГЛАСИЯ ===== */
+.checkout-page .consent-block .checkbox-label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 14px;
+    color: #142E46;
+}
+
+.checkout-page .consent-block .checkbox-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #142E46;
+    border-radius: 3px;
+    background: #FBF0CF;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    position: relative;
+}
+
+.checkout-page .consent-block .checkbox-label input[type="checkbox"]:checked {
+    background: #142E46;
+}
+
+.checkout-page .consent-block .checkbox-label input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #F8E3A2;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ===== САЙДБАР ===== */
+.checkout-page .checkout-sidebar {
+    position: sticky;
+    top: 20px;
+}
+
+.checkout-page .checkout-items {
+    background: #F8E3A2;
+    padding: 2px 12px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.checkout-page .checkout-item {
+    display: grid;
+    grid-template-columns: 50px 1fr auto;
+    gap: 0 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(20, 46, 70, 0.2);
+}
+
+.checkout-page .checkout-item:last-child {
+    border-bottom: none;
+}
+
+.checkout-page .checkout-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.checkout-page .checkout-item-name {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 16px;
+    color: #142E46;
+    line-height: 1.3;
+}
+
+.checkout-page .checkout-item-qty {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 14px;
+    opacity: 0.7;
+    color: #142E46;
+}
+
+.checkout-page .checkout-item-price {
+    margin: 0;
+    font-weight: bold;
+    color: #142E46;
+    white-space: nowrap;
+    font-size: 15px;
+    font-family: "Comic Sans MS";
+}
+
+/* Итоги */
+.checkout-page .checkout-summary {
+    background: #F8E3A2;
+    padding: 20px;
+    border-radius: 12px;
+    gap: 10px;
+}
+
+.checkout-page .summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: 4%;
+    font-family: 'PenguinAttack', sans-serif;
+    color: #142E46;
+}
+
+.checkout-page .discount-row {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 12px;
+    color: #2A669E;
+    padding: 8px 0;
+}
+
+.checkout-page .total-row {
+    font-size: 22px;
+    font-weight: bold;
+    border-top: 1px solid rgba(20, 46, 70, 0.3);
+    padding-top: 10px;
+    letter-spacing: 4%;
+    color: #142E46;
+}
+
+.checkout-page .btn-confirm-order {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    background: #E9C46D;
+    color: #142E46;
+    text-align: center;
+    padding: 8px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.checkout-page .btn-confirm-order:hover,
+.checkout-page .btn-confirm-order:active {
+    background: #142E46;
+    color: #F8E3A2;
+}
+
+/* ===== АДАПТИВ ===== */
 @media (max-width: 900px) {
     .checkout-layout { grid-template-columns: 1fr; }
-    .checkout-sidebar { position: static; }
-    .info-row { grid-template-columns: 1fr; gap: 4px; }
+    .checkout-page .checkout-sidebar { position: static; }
+}
+/* Страница просмотра заказа */
+/* ===== СТРАНИЦА ПРОСМОТРА ЗАКАЗА ===== */
+/* ФОН НЕ задаём — единый фон от .site-main */
+.order-page {
+    padding: 10px 0 40px 0;
+    color: #F8E3A2;
+    font-family: 'PenguinAttack', sans-serif;
+}
+
+.order-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.order-header .back-link {
+    color: #F8E3A2;
+    text-decoration: none;
+    font-size: 20px;
+    transition: color 0.2s;
+    letter-spacing: 4%;
+}
+
+.order-header .back-link:hover {
+    color: #E9C46D;
+}
+
+/* Плашки — сплошные кремовые */
+.order-info-card,
+.order-items-card {
+    background: #F8E3A2;
+    color: #142E46;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.order-page .page-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 32px;
+    color: #142E46;
+    margin: 0 0 15px;
+}
+
+.order-page .section-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 24px;
+    color: #142E46;
+    margin: 0 0 0px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(20, 46, 70, 0.15);
+}
+
+/* Строки инфо */
+.order-page .info-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(20, 46, 70, 0.15);
+}
+
+.order-page .info-row:last-child {
+    border-bottom: none;
+}
+
+.order-page .info-label {
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 4%;
+    color: #142E46;
+}
+
+.order-page .info-value {
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 20px;
+    color: #142E46;
+    word-break: break-word;
+    line-height: 1.4;
+    letter-spacing: 4%;
+}
+
+.order-page .info-value b {
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 20px;
+}
+
+.order-page .info-value small {
+    opacity: 0.8;
+    font-size: 12px;
+    font-family: "Comic Sans MS";
+}
+
+/* Бейджи статусов — золотые, как на фото */
+.order-page .status-badge {
+    display: inline-block;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 20px;
+    margin-left: 8px;
+    background: #E9C46D;
+    color: #142E46;
+    cursor: pointer;
+    letter-spacing: 4%;
+}
+
+.order-page .status-cancelled,
+.order-page .status-refunded {
+    background: #E9C46D;
+    color: #990f1b;
+}
+
+/* Таблица состава — полная сетка */
+.order-page .order-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-weight: normal;
+}
+
+.order-page .order-table th,
+.order-page .order-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-top: 1px solid rgba(20, 46, 70, 0.25);
+    border-bottom: 1px solid rgba(20, 46, 70, 0.25);
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 20px;
+    color: #142E46;
+    letter-spacing: 4%;
+}
+
+.order-page .order-table th {
+    background: rgba(20, 46, 70, 0.08);
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 20px;
+    letter-spacing: 4%;
+}
+
+/* Последний столбец (стоимость) и итоги — по правому краю */
+.order-page .order-table th:last-child,
+.order-page .order-table td:last-child {
+    text-align: right;
+    font-weight: normal;
+}
+
+.order-page .order-table .discount-row td {
+    color: #2A669E;
+}
+
+.order-page .order-table tfoot td {
+    font-size: 20px;
+    font-weight: normal;
+    font-family: 'PenguinAttack', sans-serif;
+    border: none;
+    border-top: 1px solid rgba(20, 46, 70, 0.25);
+    padding-top: 12px;
+    letter-spacing: 4%;
+}
+
+/* Сообщения */
+.order-page .alert-success {
+    background: rgba(248, 227, 162, 0.15);
+    color: #F8E3A2;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+.order-page .alert-error {
+    background: rgba(255, 107, 107, 0.15);
+    color: #ff6b6b;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+/* Адаптив */
+@media (max-width: 700px) {
+    .order-page .info-row { grid-template-columns: 1fr; gap: 4px; }
+    .order-page .order-info-card,
+    .order-page .order-items-card { padding: 18px; }
 }

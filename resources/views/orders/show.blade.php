@@ -6,7 +6,6 @@
     <div class="order-page">
         <div class="order-header">
             <a href="{{ route('dashboard') }}" class="back-link">← Обратно в профиль</a>
-            <h1 class="page-title">Заказ №{{ $order->id }}</h1>
         </div>
 
         @if(session('success'))
@@ -14,6 +13,7 @@
         @endif
 
         <div class="order-info-card">
+            <h1 class="page-title">Заказ №{{ $order->id }}</h1>
             <h2 class="section-title">Информация о заказе</h2>
 
             <div class="info-row">
@@ -24,24 +24,24 @@
             <div class="info-row">
                 <span class="info-label">Сумма и статусы</span>
                 <span class="info-value">
-        <b>{{ number_format($order->total, 0) }} ₽</b>
-        <span class="status-badge status-{{ $order->shipping_status }}">
-            {{ $order->shipping_status_text }}
-        </span>
-        <span class="status-badge status-{{ $order->payment_status }}">
-            {{ $order->payment_status_text }}
-        </span>
-    </span>
+                    <b>{{ number_format($order->total, 0) }} ₽</b>
+                    <span class="status-badge status-{{ $order->shipping_status }}">
+                        {{ $order->shipping_status_text }}
+                    </span>
+                    <span class="status-badge status-{{ $order->payment_status }}">
+                        {{ $order->payment_status_text }}
+                    </span>
+                </span>
             </div>
 
             <div class="info-row">
                 <span class="info-label">Способ оплаты</span>
                 <span class="info-value">
-                {{ $order->paymentMethod->name ?? '—' }}
-                    @if($order->paymentMethod->description)
+                    {{ $order->paymentMethod->name ?? '—' }}
+                    @if($order->paymentMethod?->description)
                         <br><small>{{ $order->paymentMethod->description }}</small>
                     @endif
-            </span>
+                </span>
             </div>
 
             <div class="info-row">
@@ -51,15 +51,10 @@
 
             @if($order->delivery_address)
                 <div class="info-row">
-                    <span class="info-label">Адрес доставки</span>
+                    <span class="info-label">
+                        {{ ($order->deliveryMethod?->type === 'pickup') ? 'Адрес точки самовывоза' : 'Адрес доставки' }}
+                    </span>
                     <span class="info-value">{{ $order->delivery_address }}</span>
-                </div>
-            @endif
-
-            @if($order->cdek_tracking_number)
-                <div class="info-row">
-                    <span class="info-label">Трек-номер СДЭК</span>
-                    <span class="info-value">{{ $order->cdek_tracking_number }}</span>
                 </div>
             @endif
 
@@ -73,16 +68,17 @@
                 <span class="info-value">{{ $order->recipient_email }}</span>
             </div>
 
-            @if($order->comment)
-                <div class="info-row">
-                    <span class="info-label">Комментарий</span>
-                    <span class="info-value">{{ $order->comment }}</span>
-                </div>
-            @endif
             @if($order->cdek_tracking_number)
                 <div class="info-row">
                     <span class="info-label">Трек-номер СДЭК</span>
                     <span class="info-value">{{ $order->cdek_tracking_number }}</span>
+                </div>
+            @endif
+
+            @if($order->comment)
+                <div class="info-row">
+                    <span class="info-label">Комментарий</span>
+                    <span class="info-value">{{ $order->comment }}</span>
                 </div>
             @endif
         </div>
@@ -105,18 +101,18 @@
                         <td>{{ number_format($item->price_at_purchase * $item->quantity, 0) }} ₽</td>
                     </tr>
                 @endforeach
-                @if($order->delivery_cost > 0)
-                    <tr>
-                        <td>Доставка</td>
-                        <td>—</td>
-                        <td>{{ number_format($order->delivery_cost, 0) }} ₽</td>
-                    </tr>
-                @endif
                 @if($order->discount_amount > 0)
                     <tr class="discount-row">
                         <td>Скидка</td>
                         <td>—</td>
                         <td>−{{ number_format($order->discount_amount, 0) }} ₽</td>
+                    </tr>
+                @endif
+                @if($order->delivery_cost > 0)
+                    <tr>
+                        <td>Доставка</td>
+                        <td>—</td>
+                        <td>{{ number_format($order->delivery_cost, 0) }} ₽</td>
                     </tr>
                 @endif
                 </tbody>

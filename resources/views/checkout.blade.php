@@ -60,7 +60,9 @@
                 <!-- Комментарий -->
                 <div class="checkout-section">
                     <h2 class="section-title">Комментарий к заказу</h2>
-                    <textarea name="comment" rows="4" maxlength="1000">{{ old('comment') }}</textarea>
+                    <div class="form-group">
+                        <textarea name="comment" rows="4" maxlength="1000" class="form-textarea">{{ old('comment') }}</textarea>
+                    </div>
                 </div>
 
                 <!-- Получатель -->
