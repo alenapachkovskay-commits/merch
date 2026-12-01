@@ -35,9 +35,22 @@ class RegisteredUserController extends Controller
                 'required',
                 'string',
                 'max:150',
+                'unique:users,name',
                 'regex:/^[а-яА-ЯёЁ\s\-]+$/u',
             ],
-            'email' => 'required|string|email|max:255|unique:users',
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                'unique:users',
+            ],
+            'phone' => [
+                'required',
+                'string',
+                'regex:/^[0-9+\s\-\(\)]{10,20}$/',
+                'unique:users,phone',
+            ],
             'password' => [
                 'required',
                 'string',
@@ -48,18 +61,22 @@ class RegisteredUserController extends Controller
                 'regex:/[a-zA-Z]/',
             ],
         ], [
-            'name.regex'      => 'Имя должно содержать только русские буквы',
-            'name.max'        => 'Имя не должно превышать 150 символов',
-            'email.unique'    => 'Этот email уже зарегистрирован',
-            'password.min'    => 'Пароль должен содержать минимум 6 символов',
-            'password.max'    => 'Пароль не должен превышать 20 символов',
-            'password.regex'  => 'Пароль должен содержать буквы и цифры',
+            'name.unique'      => 'Пользователь с таким ФИО уже зарегистрирован',
+            'name.regex'       => 'Имя должно содержать только русские буквы, пробелы и дефис',
+            'name.max'         => 'Имя не должно превышать 150 символов',
+            'email.unique'     => 'Этот email уже зарегистрирован',
+            'phone.unique'     => 'Этот телефон уже зарегистрирован',
+            'phone.regex'      => 'Неверный формат телефона',
+            'password.min'     => 'Пароль должен содержать минимум 6 символов',
+            'password.max'     => 'Пароль не должен превышать 20 символов',
+            'password.regex'   => 'Пароль должен содержать буквы и цифры',
             'password.confirmed' => 'Пароли не совпадают',
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
+            'phone' => $request->phone,
             'password' => Hash::make($request->password),
         ]);
 

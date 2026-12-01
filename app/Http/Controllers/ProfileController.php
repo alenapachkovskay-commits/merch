@@ -22,6 +22,7 @@ class ProfileController extends Controller
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $user = $request->user();
+
         $request->validate([
             'name' => [
                 'required',
@@ -53,9 +54,11 @@ class ProfileController extends Controller
             'consent_personal.accepted' => 'Необходимо согласие на обработку персональных данных',
         ]);
 
+        // ✅ СОБИРАЕМ ДАННЫЕ — вот чего не хватало
+        $data = $request->only(['name', 'phone', 'email']);
+
         // Загрузка аватара
         if ($request->hasFile('avatar')) {
-            // Удаляем старый аватар
             if ($user->avatar && file_exists(public_path('images/avatars/' . $user->avatar))) {
                 unlink(public_path('images/avatars/' . $user->avatar));
             }
@@ -66,11 +69,9 @@ class ProfileController extends Controller
             $data['avatar'] = $filename;
         }
 
-        // Хэширование пароля (если указан)
-        if (!empty($data['password'])) {
-            $data['password'] = Hash::make($data['password']);
-        } else {
-            unset($data['password']);
+        // Хэширование пароля (если указан) — берём из $request, а не из $data
+        if (!empty($request->input('password'))) {
+            $data['password'] = Hash::make($request->input('password'));
         }
 
         // Булевы значения из чекбоксов

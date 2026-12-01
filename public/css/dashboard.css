@@ -129,11 +129,11 @@
 .edit-profile-link {
     display: block;
     color: #F8E3A2;
-    font-size: 18px;
+    font-size: 14px;
     text-decoration: none;
     margin-bottom: 10px;
     transition: color 0.2s;
-    letter-spacing: 4%;
+    font-family: "Comic Sans MS";
 }
 
 .edit-profile-link:hover {
@@ -164,8 +164,8 @@
     border-bottom: 1px solid rgba(248, 227, 162, 0.3);
     text-align: left;
     color: #F8E3A2;
-    font-family: 'PenguinAttack', sans-serif;
-    font-size: 16px;
+    font-family: "Comic Sans MS";
+    font-size: 14px;
 }
 
 .orders-table th {
