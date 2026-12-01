@@ -16,7 +16,7 @@
                 <!-- Список товаров -->
                 <div class="cart-list">
                     @foreach($items as $item)
-                        <div class="cart-item" id="cart-item-{{ $item->id }}">
+                        <div class="cart-item" id="cart-item-{{ $item->id }}" data-price="{{ $item->product->price }}">
                             <img src="{{ $item->product->image_url }}" alt="{{ $item->product->name }}">
 
                             <div class="cart-item-info">
@@ -88,6 +88,8 @@
         // Изменение количества
         function changeCartQty(itemId, delta) {
             const qtyEl = document.getElementById('qty-' + itemId);
+            if (!qtyEl) return;
+
             const current = parseInt(qtyEl.textContent);
             const newQty = current + delta;
 
@@ -96,12 +98,11 @@
                 return;
             }
 
-            const unitPrice = parseInt(
-                document.querySelector('#cart-item-' + itemId + ' .cart-item-unit')
-                    .textContent.replace(/\D/g, '')
-            );
+            const cartItem = document.getElementById('cart-item-' + itemId);
+            const unitPrice = parseInt(cartItem.dataset.price);
+
             document.getElementById('total-' + itemId).textContent =
-                unitPrice.toLocaleString('ru-RU') + ' ₽';
+                (unitPrice * newQty).toLocaleString('ru-RU') + ' ₽';
 
             fetch('/cart/' + itemId, {
                 method: 'PATCH',
@@ -115,7 +116,13 @@
                 .then(r => r.json())
                 .then(data => {
                     qtyEl.textContent = newQty;
+                    const minusBtn = cartItem.querySelector('.qty-btn:first-child');
+                    if (minusBtn) minusBtn.disabled = (newQty <= 1);
                     updateSummary(data);
+                })
+                .catch(err => {
+                    console.error('Ошибка обновления количества:', err);
+                    qtyEl.textContent = current;
                 });
         }
 

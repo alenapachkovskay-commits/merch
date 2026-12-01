@@ -89,16 +89,17 @@
     color: #142E46;
     border: none;
     height: 44px;
-    padding: 0 30px;
+    padding: 0 25px;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 18px;
+    font-size: 22px;
     font-family: 'PenguinAttack', sans-serif;
     transition: background-color 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: 240px;
+    letter-spacing: 4%;
 }
 
 .btn-cart:hover,
@@ -124,7 +125,7 @@
     font-size: 22px;
     width: 44px;
     cursor: pointer;
-    font-family: 'PenguinAttack', sans-serif;
+    font-family: "Comic Sans MS";
     transition: background-color 0.2s;
     display: flex;
     align-items: center;

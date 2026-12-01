@@ -4,17 +4,7 @@
     color: #F8E3A2;
     font-family: 'PenguinAttack', sans-serif;
 }
-.btn-admin, .admin-link {
-    background: #ff4d4d;
-    color: white !important;
-    padding: 8px 15px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-}
-.btn-admin:hover, .admin-link:hover {
-    background: #e60000;
-}
+
 .dashboard-header {
     display: flex;
     justify-content: space-between;
@@ -45,6 +35,20 @@
     color: #E9C46D;
 }
 
+.btn-admin, .admin-link {
+    background: #ff4d4d;
+    color: white !important;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-admin:hover, .admin-link:hover {
+    background: #e60000;
+}
+
+/* ===== КАРТОЧКА ПРОФИЛЯ ===== */
 .profile-card {
     display: flex;
     justify-content: space-between;
@@ -56,19 +60,16 @@
 .profile-info {
     display: flex;
     align-items: center;
-    gap: 30px;
-    letter-spacing: 4%;
-    font-size: 20px;
+    gap: 40px;
+    font-size: 12px;
 }
 
 .avatar-circle {
-    width: 120px;
-    height: 120px;
+    width: 160px;
+    height: 160px;
     border-radius: 50%;
     background: #FBF0CF;
     flex-shrink: 0;
-}
-.avatar-circle {
     overflow: hidden;
 }
 
@@ -78,27 +79,25 @@
     object-fit: cover;
     display: block;
 }
+
 .profile-data {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.profile-name {
-    font-size: 22px;
-    margin: 0;
-    color: #F8E3A2;
-}
-
-.profile-phone,
-.profile-email {
+.profile-data p {
+    font-family: 'Comic Sans MS', cursive;
     font-size: 20px;
     margin: 0;
     color: #F8E3A2;
 }
 
-/* Табы прилипают к правому краю как в корзине */
-/* Табы в профиле — как в корзине, все углы скруглены */
+.profile-name {
+    font-size: 22px;
+}
+
+/* Табы в профиле */
 .profile-card .cart-tabs {
     display: flex;
     flex-direction: column;
@@ -133,19 +132,20 @@
     text-decoration: none;
     margin-bottom: 10px;
     transition: color 0.2s;
-    font-family: "Comic Sans MS";
+    font-family: "Comic Sans MS", cursive;
 }
 
 .edit-profile-link:hover {
     color: #E9C46D;
 }
 
-.orders-section {
+/* ===== ТАБЛИЦА ЗАКАЗОВ (только на странице профиля) ===== */
+.dashboard-page .orders-section {
     border-top: 1px solid rgba(248, 227, 162, 0.3);
     padding: 30px 0 0;
 }
 
-.section-title {
+.dashboard-page .section-title {
     font-family: 'PenguinAttack', sans-serif;
     font-weight: normal;
     font-size: 24px;
@@ -153,39 +153,61 @@
     color: #F8E3A2;
 }
 
-.orders-table {
+.dashboard-page .orders-table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.orders-table th,
-.orders-table td {
+.dashboard-page .orders-table th,
+.dashboard-page .orders-table td {
     padding: 12px;
     border-bottom: 1px solid rgba(248, 227, 162, 0.3);
     text-align: left;
     color: #F8E3A2;
-    font-family: "Comic Sans MS";
+    font-family: "Comic Sans MS", cursive;
     font-size: 14px;
 }
 
-.orders-table th {
+.dashboard-page .orders-table th {
     font-weight: bold;
 }
 
-.orders-table tfoot td {
+/* Ссылка на заказ (#id) */
+.dashboard-page .order-link {
+    color: #F8E3A2;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+.dashboard-page .order-link:hover {
+    color: #E9C46D;
+}
+
+/* Сумма заказа и её заголовок — прижаты вправо */
+.dashboard-page .orders-table th:last-child,
+.dashboard-page .orders-table td:last-child {
+    text-align: right;
+}
+
+.dashboard-page .orders-table tfoot td {
     border-bottom: none;
     border-top: 1px solid rgba(248, 227, 162, 0.3);
     font-weight: bold;
 }
 
-.orders-total-label {
+.dashboard-page .orders-total-label {
     text-align: right !important;
 }
 
-.no-orders {
+.dashboard-page .orders-total-value {
+    text-align: right !important;
+}
+
+.dashboard-page .no-orders {
     color: #F8E3A2;
     opacity: 0.7;
     margin: 0;
+    font-family: "Comic Sans MS", cursive;
 }
 
 @media (max-width: 900px) {
@@ -193,6 +215,7 @@
     .profile-card .cart-tabs { align-items: stretch; margin-right: 0; }
     .profile-card .tab-btn { border-radius: 10px; }
 }
+/* ===== РЕДАКТИРОВАНИЕ ПРОФИЛЯ ===== */
 /* ===== РЕДАКТИРОВАНИЕ ПРОФИЛЯ ===== */
 .profile-edit-page {
     padding: 10px 0 40px 0;
@@ -209,10 +232,29 @@
     align-items: baseline;
     padding-bottom: 20px;
     width: 100%;
-
 }
 
-.edit-success {
+.profile-edit-header .page-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 28px;
+    color: #F8E3A2;
+    margin: 0;
+}
+
+.profile-edit-header .back-link {
+    color: #F8E3A2;
+    text-decoration: none;
+    font-size: 20px;
+    transition: color 0.2s;
+    letter-spacing: 4%;
+}
+
+.profile-edit-header .back-link:hover {
+    color: #E9C46D;
+}
+
+.profile-edit-page .edit-success {
     background: rgba(248, 227, 162, 0.15);
     border-radius: 8px;
     padding: 12px 16px;
@@ -223,20 +265,20 @@
     max-width: 500px;
 }
 
-.profile-edit-form {
+.profile-edit-page .profile-edit-form {
     width: 100%;
     max-width: 500px;
 }
 
 /* Аватар */
-.form-group-avatar {
+.profile-edit-page .form-group-avatar {
     display: flex;
     align-items: center;
     gap: 20px;
     margin-bottom: 25px;
 }
 
-.avatar-circle-preview {
+.profile-edit-page .avatar-circle-preview {
     width: 120px;
     height: 120px;
     border-radius: 50%;
@@ -248,13 +290,13 @@
     justify-content: center;
 }
 
-.avatar-circle-preview img {
+.profile-edit-page .avatar-circle-preview img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.btn-avatar {
+.profile-edit-page .btn-avatar {
     margin-top: 70px;
     background: #F8E3A2;
     color: #142E46;
@@ -267,61 +309,63 @@
     transition: background-color 0.2s;
 }
 
-.btn-avatar:hover,
-.btn-avatar:active {
+.profile-edit-page .btn-avatar:hover,
+.profile-edit-page .btn-avatar:active {
     background: #E9C46D;
 }
 
 /* Поля формы */
-.form-group {
+.profile-edit-page .form-group {
     margin-bottom: 20px;
 }
 
-.form-group label {
+.profile-edit-page .form-group label {
     display: block;
     font-size: 18px;
+    font-weight: normal;
+    letter-spacing: 4%;
     color: #F8E3A2;
-    letter-spacing: 3%;
+    margin-bottom: 8px;
 }
 
-.form-group input {
+.profile-edit-page .form-group input {
     width: 100%;
     padding: 12px 16px;
     border: none;
     border-radius: 10px;
     background: #FBF0CF;
     color: #142E46;
-    font-family: 'PenguinAttack', sans-serif;
-    font-size: 16px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 14px;
     box-sizing: border-box;
     transition: background-color 0.2s;
 }
 
-.form-group input::placeholder {
+.profile-edit-page .form-group input::placeholder {
     color: #5A6C88;
 }
 
-.form-group input:focus {
+.profile-edit-page .form-group input:focus {
     outline: none;
     background: #FBF0CF;
 }
 
 /* Чекбоксы */
-.form-group-checkbox {
+.profile-edit-page .form-group-checkbox {
     margin-bottom: 15px;
 }
 
-.checkbox-label {
+.profile-edit-page .checkbox-label {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 12px;
     color: #F8E3A2;
-    font-family: "Comic Sans MS";
+    font-family: 'Comic Sans MS', cursive;
 }
 
-.checkbox-label input[type="checkbox"] {
+.profile-edit-page .checkbox-label input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
     width: 18px;
@@ -335,11 +379,11 @@
     position: relative;
 }
 
-.checkbox-label input[type="checkbox"]:checked {
+.profile-edit-page .checkbox-label input[type="checkbox"]:checked {
     background: #F8E3A2;
 }
 
-.checkbox-label input[type="checkbox"]:checked::after {
+.profile-edit-page .checkbox-label input[type="checkbox"]:checked::after {
     content: '✓';
     position: absolute;
     top: 50%;
@@ -351,18 +395,20 @@
 }
 
 /* Ошибки */
-.form-error {
-    font-family: 'Comic Sans MS';
+.profile-edit-page .form-error {
+    font-family: 'Comic Sans MS', cursive;
     color: #ff6b6b;
     font-size: 13px;
     margin-top: 4px;
     display: block;
 }
-.form-group input:invalid:not(:placeholder-shown) {
+
+.profile-edit-page .form-group input:invalid:not(:placeholder-shown) {
     border-color: #ff6b6b;
 }
+
 /* Кнопка сохранения */
-.btn-save {
+.profile-edit-page .btn-save {
     background: #F8E3A2;
     color: #142E46;
     border: none;
@@ -373,9 +419,10 @@
     cursor: pointer;
     transition: background-color 0.2s;
     margin-top: 10px;
+    display: block;
 }
 
-.btn-save:hover,
-.btn-save:active {
+.profile-edit-page .btn-save:hover,
+.profile-edit-page .btn-save:active {
     background: #E9C46D;
 }

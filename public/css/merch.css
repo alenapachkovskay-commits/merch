@@ -56,9 +56,10 @@
     padding: 10px 35px 10px 20px;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 16px;
-    font-family: 'PenguinAttack', sans-serif;
+    font-size: 14px;
+    font-family: "Comic Sans MS";
     appearance: none;
+    letter-spacing: 4%;
     -webkit-appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23142E46' stroke-width='2' fill='none'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -66,10 +67,11 @@
 }
 
 .select.sort-select option {
-    padding: 10px 16px;
+    padding: 10px 12px;
+    letter-spacing: 4%;
     color: #142E46;
     font-family: 'PenguinAttack', sans-serif;
-    font-size: 16px;
+    font-size: 20px;
     cursor: pointer;
     transition: background-color 0.15s ease;
 }
@@ -102,16 +104,19 @@
     text-align: center;
     padding: 10px;
     z-index: 1;
+
 }
 
 .product-card:hover .product-overlay {
     opacity: 1;
+    font-family: "Comic Sans MS";
+    font-size: 16px;
 }
 
 .product-name {
-    font-size: 20px;
+    font-size: 16px;
     margin: 0 0 6px;
-    font-family: 'PenguinAttack', sans-serif;
+    font-family: "Comic Sans MS";
     color: #F8E3A2;
 }
 
@@ -124,12 +129,12 @@
 .filter-btn {
     color: #F8E3A2;
     text-decoration: none;
-    padding: 8px 16px;
+    padding: 8px 10px;
     border: 1px solid #F8E3A2;
     border-radius: 10px;
-    font-size: 16px;
-    font-family: 'PenguinAttack', sans-serif;
+    font-family: "Comic Sans MS";
     transition: 0.3s;
+    font-size: 14px;
 }
 
 .filter-btn:hover,
@@ -186,11 +191,11 @@
 }
 
 .product-card:hover .product-image-wrap img {
-    filter: brightness(0.7);
+    filter: brightness(0.4);
 }
 
 .product-card:active .product-image-wrap img {
-    filter: brightness(0.6);
+    filter: brightness(0.5);
 }
 
 /* Сердечко — видно только при наведении на карточку */
@@ -250,24 +255,25 @@
     flex-direction: column;
     justify-content: space-between;
     color: #142E46;
-    font-family: 'PenguinAttack', sans-serif;
+
 }
 
 .product-name-bottom {
-    font-size: 20px;
-    line-height: 1.25;
+    font-size: 14px;
     color: #142E46;
     overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     margin: 0;
+    font-family: "Comic Sans MS";
 }
 
 .product-price-bottom {
     font-size: 20px;
     color: #142E46;
     margin: 0;
+    font-family: 'PenguinAttack', sans-serif;
 }
 @media (max-width: 1200px) {
     .products-grid { grid-template-columns: repeat(4, 1fr); }

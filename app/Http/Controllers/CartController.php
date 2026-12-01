@@ -39,8 +39,10 @@ class CartController extends Controller
         $item->quantity = ($item->quantity ?? 0) + 1;
         $item->save();
 
-        // Возвращаем ID созданной записи для JS
-        return response()->json(['id' => $item->id]);
+        return response()->json([
+            'id' => $item->id,
+            'quantity' => $item->quantity,
+        ]);
     }
 
     public function update(Request $request, $id)
