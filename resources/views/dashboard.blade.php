@@ -55,10 +55,14 @@
                     <tbody>
                     @foreach($orders as $order)
                         <tr>
-                            <td>#{{ $order->id }}</td>
+                            <td>
+                                <a href="{{ route('orders.show', $order->id) }}" class="order-link">
+                                    #{{ $order->id }}
+                                </a>
+                            </td>
                             <td>{{ $order->created_at->format('d.m.Y H:i') }}</td>
-                            <td>{{ $order->payment_status === 'paid' ? 'Оплачен' : 'Не оплачен' }}</td>
-                            <td>{{ $order->shipping_status }}</td>
+                            <td>{{ $order->payment_status_text }}</td>
+                            <td>{{ $order->shipping_status_text }}</td>
                             <td>{{ number_format($order->total, 0) }} ₽</td>
                         </tr>
                     @endforeach

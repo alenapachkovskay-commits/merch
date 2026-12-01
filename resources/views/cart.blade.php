@@ -71,7 +71,7 @@
                             <span>Итого:</span>
                             <span id="summaryTotal">{{ number_format($total, 0) }} ₽</span>
                         </p>
-                        <a href="#" class="btn-checkout">Оформить заказ</a>
+                        <a href="{{ route('checkout') }}" class="btn-checkout">Оформить заказ</a>
                     </div>
                 </div>
             </div>

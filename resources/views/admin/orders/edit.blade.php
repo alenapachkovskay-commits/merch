@@ -1,27 +1,70 @@
 @extends('layouts.admin')
 @section('content')
-    <h1>Редактировать заказ #{{ $order->id }}</h1>
+    <h1>Заказ #{{ $order->id }}</h1>
+
+    <div style="background:white;padding:20px;border-radius:8px;margin-bottom:20px;">
+        <h3>Информация о заказе</h3>
+        <p><b>Дата:</b> {{ $order->created_at->format('d.m.Y H:i') }}</p>
+        <p><b>Покупатель:</b> {{ $order->user->name ?? '—' }} ({{ $order->user->email ?? '' }})</p>
+        <p><b>Телефон:</b> {{ $order->recipient_phone }}</p>
+        <p><b>Адрес:</b> {{ $order->delivery_address ?? 'Самовывоз' }}</p>
+        <p><b>Доставка:</b> {{ $order->deliveryMethod->name ?? '—' }}</p>
+        <p><b>Оплата:</b> {{ $order->paymentMethod->name ?? '—' }}</p>
+        <p><b>Сумма:</b> {{ number_format($order->total, 0) }} ₽</p>
+    </div>
+
+    <div style="background:white;padding:20px;border-radius:8px;margin-bottom:20px;">
+        <h3>Состав заказа</h3>
+        <table class="admin-table">
+            <thead><tr><th>Товар</th><th>Кол-во</th><th>Цена</th></tr></thead>
+            <tbody>
+            @foreach($order->items as $item)
+                <tr>
+                    <td>{{ $item->product->name ?? 'Товар удалён' }}</td>
+                    <td>{{ $item->quantity }}</td>
+                    <td>{{ number_format($item->price_at_purchase * $item->quantity, 0) }} ₽</td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </div>
+
     <form action="{{ route('admin.orders.update', $order) }}" method="POST" class="admin-form">
         @csrf @method('PATCH')
-        <label>Статус доставки
-            <select name="shipping_status">
-                <option value="new" {{ $order->shipping_status === 'new' ? 'selected' : '' }}>Новый</option>
-                <option value="processing" {{ $order->shipping_status === 'processing' ? 'selected' : '' }}>В обработке</option>
-                <option value="shipped" {{ $order->shipping_status === 'shipped' ? 'selected' : '' }}>Отправлен</option>
-                <option value="delivered" {{ $order->shipping_status === 'delivered' ? 'selected' : '' }}>Доставлен</option>
-            </select>
-        </label>
+
         <label>Статус оплаты
-            <select name="payment_status">
-                <option value="unpaid" {{ $order->payment_status === 'unpaid' ? 'selected' : '' }}>Не оплачен</option>
-                <option value="paid" {{ $order->payment_status === 'paid' ? 'selected' : '' }}>Оплачен</option>
-                <option value="refunded" {{ $order->payment_status === 'refunded' ? 'selected' : '' }}>Возврат</option>
+            <select name="payment_status" required>
+                @foreach(\App\Models\Order::$paymentStatuses as $key => $label)
+                    <option value="{{ $key }}" {{ $order->payment_status === $key ? 'selected' : '' }}>
+                        {{ $label }}
+                    </option>
+                @endforeach
             </select>
         </label>
-        <label>Трек-номер СДЭК
-            <input type="text" name="cdek_tracking_number" value="{{ $order->cdek_tracking_number }}">
+
+        <label>Статус доставки
+            <select name="shipping_status" id="shippingStatus" required>
+                @foreach(\App\Models\Order::$shippingStatuses as $key => $label)
+                    <option value="{{ $key }}" {{ $order->shipping_status === $key ? 'selected' : '' }}>
+                        {{ $label }}
+                    </option>
+                @endforeach
+            </select>
         </label>
+
+        <label id="trackingBlock" style="{{ $order->shipping_status === 'shipped' ? '' : 'display:none;' }}">
+            Трек-номер СДЭК
+            <input type="text" name="cdek_tracking_number" value="{{ $order->cdek_tracking_number }}" placeholder="Например: 1234567890">
+        </label>
+
         <button type="submit">Сохранить</button>
-        <a href="{{ route('admin.orders.show', $order) }}">Отмена</a>
+        <a href="{{ route('admin.orders.index') }}">Отмена</a>
     </form>
+
+    <script>
+        document.getElementById('shippingStatus').addEventListener('change', function() {
+            const trackingBlock = document.getElementById('trackingBlock');
+            trackingBlock.style.display = this.value === 'shipped' ? 'block' : 'none';
+        });
+    </script>
 @endsection

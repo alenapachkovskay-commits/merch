@@ -60,4 +60,27 @@ class Order extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+    public static $shippingStatuses = [
+        'new' => 'Новый',
+        'processing' => 'В обработке',
+        'shipped' => 'Отправлен',
+        'delivered' => 'Доставлен',
+        'cancelled' => 'Отменён',
+    ];
+
+    public static $paymentStatuses = [
+        'unpaid' => 'Не оплачен',
+        'paid' => 'Оплачен',
+        'refunded' => 'Возврат',
+    ];
+
+    public function getShippingStatusTextAttribute(): string
+    {
+        return self::$shippingStatuses[$this->shipping_status] ?? $this->shipping_status;
+    }
+
+    public function getPaymentStatusTextAttribute(): string
+    {
+        return self::$paymentStatuses[$this->payment_status] ?? $this->payment_status;
+    }
 }

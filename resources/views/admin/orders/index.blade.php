@@ -1,19 +1,45 @@
 @extends('layouts.admin')
 @section('content')
-    <h1>Заказы</h1>
-    @if(session('success'))<div class="alert">{{ session('success') }}</div>@endif
+    <div class="admin-header">
+        <h1>Заказы</h1>
+    </div>
+    @if(session('success'))
+        <div class="alert">{{ session('success') }}</div>
+    @endif
     <table class="admin-table">
-        <thead><tr><th>ID</th><th>Покупатель</th><th>Сумма</th><th>Доставка</th><th>Оплата</th><th>Дата</th><th>Действия</th></tr></thead>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Дата</th>
+            <th>Покупатель</th>
+            <th>Сумма</th>
+            <th>Оплата</th>
+            <th>Доставка</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
         <tbody>
-        @foreach($orders as $o)
+        @foreach($orders as $order)
             <tr>
-                <td>#{{ $o->id }}</td>
-                <td>{{ $o->user->name ?? '—' }}</td>
-                <td>{{ number_format($o->total, 0) }} ₽</td>
-                <td>{{ $o->shipping_status }}</td>
-                <td>{{ $o->payment_status }}</td>
-                <td>{{ $o->created_at->format('d.m.Y H:i') }}</td>
-                <td class="actions"><a href="{{ route('admin.orders.show', $o) }}">Просмотр</a></td>
+                <td>#{{ $order->id }}</td>
+                <td>{{ $order->created_at->format('d.m.Y H:i') }}</td>
+                <td>{{ $order->user->name ?? '—' }}</td>
+                <td>{{ number_format($order->total, 0) }} ₽</td>
+                <td>
+                <td>
+                    <span class="status-badge status-{{ $order->payment_status }}">
+                        {{ $order->payment_status_text }}
+                    </span>
+                </td>
+                <td>
+                    <span class="status-badge status-{{ $order->shipping_status }}">
+                        {{ $order->shipping_status_text }}
+                    </span>
+                </td>
+                <td class="actions">
+                    <a href="{{ route('admin.orders.show', $order) }}">Просмотр</a>
+                    <a href="{{ route('admin.orders.edit', $order) }}">Изменить статус</a>
+                </td>
             </tr>
         @endforeach
         </tbody>
