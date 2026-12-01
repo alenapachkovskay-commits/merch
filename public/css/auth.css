@@ -1,123 +1,5 @@
-.auth-page {
-    background: #142E46;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-}
-
-.auth-container {
-    background: rgba(248, 227, 162, 0.05);
-    border: 2px solid #F8E3A2;
-    border-radius: 20px;
-    padding: 40px;
-    max-width: 450px;
-    width: 100%;
-    backdrop-filter: blur(10px);
-}
-
-.auth-title {
-    font-family: 'PenguinAttack', sans-serif;
-    color: #F8E3A2;
-    font-size: 32px;
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.auth-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.form-label {
-    color: #F8E3A2;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.form-input {
-    background: #F8E3A2;
-    color: #142E46;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 16px;
-    font-family: inherit;
-}
-
-.form-input:focus {
-    outline: 2px solid #E9C46D;
-}
-
-.error-message {
-    color: #ff6b6b;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.checkbox-group {
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-}
-
-.checkbox-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #F8E3A2;
-    cursor: pointer;
-}
-
-.checkbox-label input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: #F8E3A2;
-}
-
-.btn-submit {
-    background: #F8E3A2;
-    color: #142E46;
-    border: none;
-    border-radius: 10px;
-    padding: 14px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s;
-    margin-top: 10px;
-}
-
-.btn-submit:hover {
-    background: #E9C46D;
-}
-
-.auth-links {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
-    margin-top: 10px;
-}
-
-.auth-link {
-    color: #F8E3A2;
-    text-decoration: none;
-    font-size: 14px;
-    transition: opacity 0.2s;
-}
-
-.auth-link:hover {
-    opacity: 0.7;
-    text-decoration: underline;
-}
+/* ===== СТРАНИЦЫ АВТОРИЗАЦИИ ===== */
+/* ФОН НЕ задаём — единый фон от .site-main */
 .auth-page {
     display: flex;
     justify-content: center;
@@ -126,7 +8,7 @@
     padding: 20px;
 }
 
-.auth-card {
+.auth-page .auth-container {
     background: #F8E3A2;
     color: #142E46;
     padding: 40px;
@@ -135,26 +17,178 @@
     width: 100%;
 }
 
-.auth-subtitle {
-    margin-bottom: 20px;
+.auth-page .auth-title {
+    font-family: 'PenguinAttack', sans-serif;
+    font-weight: normal;
+    font-size: 32px;
+    color: #142E46;
+    text-align: center;
+    margin: 0 0 30px;
+}
+
+.auth-page .auth-subtitle {
+    font-family: 'Comic Sans MS', cursive;
     font-size: 15px;
     opacity: 0.8;
-}
-
-.alert-success {
-    background: #d4edda;
-    color: #155724;
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-}
-
-.auth-links {
-    margin-top: 20px;
+    margin-bottom: 20px;
     text-align: center;
 }
 
-.auth-links a {
+.auth-page .alert-success {
+    background: rgba(20, 46, 70, 0.1);
     color: #142E46;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-page .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-page .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-page .form-label {
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 4%;
+    color: #142E46;
+    margin-bottom: 8px;
+}
+
+.auth-page .form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #142E46;
+    border-radius: 10px;
+    background: #FBF0CF;
+    color: #142E46;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: background-color 0.2s;
+}
+
+.auth-page .form-input::placeholder {
+    color: #5A6C88;
+}
+
+.auth-page .form-input:focus,
+.auth-page .form-input:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    border: 1px solid #142E46 !important;
+    background: #FBF0CF;
+}
+
+.auth-page .form-input:-webkit-autofill,
+.auth-page .form-input:-webkit-autofill:hover,
+.auth-page .form-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #F8E3A2 inset;
+    border: 1px solid #142E46 !important;
+    outline: none !important;
+}
+
+.auth-page .error-message {
+    font-family: 'Comic Sans MS', cursive;
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Чекбокс "Запомнить меня" */
+.auth-page .checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-page .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 14px;
+    color: #142E46;
+}
+
+.auth-page .checkbox-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #142E46;
+    border-radius: 3px;
+    background: #FBF0CF;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+}
+
+.auth-page .checkbox-label input[type="checkbox"]:checked {
+    background: #142E46;
+}
+
+.auth-page .checkbox-label input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #F8E3A2;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Кнопка */
+.auth-page .btn-submit {
+    background: #E9C46D;
+    color: #142E46;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: 'PenguinAttack', sans-serif;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    margin-top: 10px;
+}
+
+.auth-page .btn-submit:hover,
+.auth-page .btn-submit:active {
+    background: #142E46;
+    color: #F8E3A2;
+}
+
+/* Ссылки внизу */
+.auth-page .auth-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(20, 46, 70, 0.2);
+}
+
+.auth-page .auth-link {
+    font-family: 'Comic Sans MS', cursive;
+    color: #2A669E;
     text-decoration: underline;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.auth-page .auth-link:hover {
+    color: #142E46;
 }
