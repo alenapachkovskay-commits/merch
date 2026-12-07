@@ -37,6 +37,22 @@ class OrderController extends Controller
             'cdek_tracking_number' => 'nullable|string|max:100',
         ]);
 
+        // Проверка логичности комбинации статусов
+        $shipping = $data['shipping_status'];
+        $payment = $data['payment_status'];
+
+        $invalidCombinations = [
+            'shipped' => ['unpaid'],
+            'delivered' => ['unpaid'],
+            'cancelled' => ['paid'],
+        ];
+
+        if (isset($invalidCombinations[$shipping]) && in_array($payment, $invalidCombinations[$shipping])) {
+            return back()->withErrors([
+                'payment_status' => "Нелогичная комбинация: статус доставки '{$shipping}' несовместим со статусом оплаты '{$payment}'"
+            ])->withInput();
+        }
+
         $order->update($data);
 
         return redirect()->route('admin.orders.index')
