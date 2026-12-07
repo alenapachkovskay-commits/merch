@@ -29,6 +29,14 @@
         </table>
     </div>
 
+    @if($errors->any())
+        <div style="background:#f8d7da;color:#721c24;padding:12px;border-radius:8px;margin-bottom:15px;">
+            @foreach($errors->all() as $error)
+                <p style="margin:0;">{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
+
     <form action="{{ route('admin.orders.update', $order) }}" method="POST" class="admin-form">
         @csrf @method('PATCH')
 
@@ -40,6 +48,9 @@
                     </option>
                 @endforeach
             </select>
+            @error('payment_status')
+            <span style="color:#c0392b;font-size:13px;">{{ $message }}</span>
+            @enderror
         </label>
 
         <label>Статус доставки
@@ -50,11 +61,41 @@
                     </option>
                 @endforeach
             </select>
+            @error('shipping_status')
+            <span style="color:#c0392b;font-size:13px;">{{ $message }}</span>
+            @enderror
+            <small style="display:block;color:#666;margin-top:4px;">
+                Текущий статус: <b>{{ $order->shipping_status_text }}</b>.
+                Доступные переходы:
+                @php
+                    $allowed = [
+                        'new' => ['processing', 'cancelled'],
+                        'processing' => ['shipped', 'cancelled'],
+                        'shipped' => ['delivered'],
+                        'delivered' => [],
+                        'cancelled' => [],
+                    ];
+                    $next = $allowed[$order->shipping_status] ?? [];
+                @endphp
+                @if(empty($next))
+                    <i>финальный статус, изменение невозможно</i>
+                @else
+                    @foreach($next as $s)
+                        <span class="status-badge status-{{ $s }}">{{ \App\Models\Order::$shippingStatuses[$s] }}</span>
+                    @endforeach
+                @endif
+            </small>
         </label>
 
-        <label id="trackingBlock" style="{{ $order->shipping_status === 'shipped' ? '' : 'display:none;' }}">
+        <label id="trackingBlock" style="{{ in_array($order->shipping_status, ['shipped', 'delivered']) ? '' : 'display:none;' }}">
             Трек-номер СДЭК
-            <input type="text" name="cdek_tracking_number" value="{{ $order->cdek_tracking_number }}" placeholder="Например: 1234567890">
+            <input type="text" name="cdek_tracking_number"
+                   id="trackingInput"
+                   value="{{ $order->cdek_tracking_number }}"
+                   placeholder="Например: 1234567890">
+            @error('cdek_tracking_number')
+            <span style="color:#c0392b;font-size:13px;">{{ $message }}</span>
+            @enderror
         </label>
 
         <button type="submit">Сохранить</button>
@@ -62,9 +103,19 @@
     </form>
 
     <script>
-        document.getElementById('shippingStatus').addEventListener('change', function() {
-            const trackingBlock = document.getElementById('trackingBlock');
-            trackingBlock.style.display = this.value === 'shipped' ? 'block' : 'none';
-        });
+        const shippingSelect = document.getElementById('shippingStatus');
+        const trackingBlock = document.getElementById('trackingBlock');
+        const trackingInput = document.getElementById('trackingInput');
+        const isCdek = {{ $order->deliveryMethod && $order->deliveryMethod->type === 'cdek' ? 'true' : 'false' }};
+
+        function updateTrackingVisibility() {
+            const val = shippingSelect.value;
+            const needsTracking = isCdek && (val === 'shipped' || val === 'delivered');
+            trackingBlock.style.display = needsTracking ? 'block' : 'none';
+            trackingInput.required = needsTracking;
+        }
+
+        shippingSelect.addEventListener('change', updateTrackingVisibility);
+        updateTrackingVisibility();
     </script>
 @endsection
