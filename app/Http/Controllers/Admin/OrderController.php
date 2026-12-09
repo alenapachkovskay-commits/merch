@@ -42,7 +42,14 @@ class OrderController extends Controller
         $currentShipping = $order->shipping_status;
         $currentPayment = $order->payment_status;
 
-        // Разрешённые переходы статусов доставки
+        // 1. Нельзя вернуть то, что не было оплачено
+        if ($newPayment === 'refunded' && $currentPayment !== 'paid') {
+            return back()->withErrors([
+                'payment_status' => 'Нельзя оформить возврат для неоплаченного заказа.'
+            ])->withInput();
+        }
+
+        // 2. Разрешённые переходы статусов доставки
         $allowedTransitions = [
             'new' => ['processing', 'cancelled'],
             'processing' => ['shipped', 'cancelled'],
@@ -51,20 +58,18 @@ class OrderController extends Controller
             'cancelled' => [],
         ];
 
-        // Проверка допустимости перехода (если статус меняется)
         if ($newShipping !== $currentShipping) {
             if (!in_array($newShipping, $allowedTransitions[$currentShipping] ?? [])) {
                 return back()->withErrors([
-                    'shipping_status' => "Нельзя перейти из статуса '{$currentShipping}' в '{$newShipping}'. Допустимые: " . implode(', ', $allowedTransitions[$currentShipping] ?? ['—'])
+                    'shipping_status' => "Нельзя перейти из статуса '{$currentShipping}' в '{$newShipping}'."
                 ])->withInput();
             }
         }
 
-        // Проверка логичности комбинации со статусом оплаты
+        // 3. Логичные комбинации
         $invalidCombinations = [
             'shipped' => ['unpaid'],
             'delivered' => ['unpaid'],
-            'cancelled' => ['paid'],
         ];
 
         if (isset($invalidCombinations[$newShipping]) && in_array($newPayment, $invalidCombinations[$newShipping])) {
@@ -73,28 +78,15 @@ class OrderController extends Controller
             ])->withInput();
         }
 
-        // Проверка трек-номера (обязателен для СДЭК при shipped и delivered)
+        // 4. Трек-номер для СДЭК
         $isCdek = $order->deliveryMethod && $order->deliveryMethod->type === 'cdek';
-
         if ($isCdek) {
             $trackingValue = $data['cdek_tracking_number'] ?? $order->cdek_tracking_number;
-
-            if ($newShipping === 'shipped' && empty($trackingValue)) {
+            if (in_array($newShipping, ['shipped', 'delivered']) && empty($trackingValue)) {
                 return back()->withErrors([
-                    'cdek_tracking_number' => 'Для статуса «Отправлен» обязателен трек-номер СДЭК'
+                    'cdek_tracking_number' => 'Для статуса «Отправлен»/«Доставлен» обязателен трек-номер СДЭК'
                 ])->withInput();
             }
-
-            if ($newShipping === 'delivered' && empty($trackingValue)) {
-                return back()->withErrors([
-                    'cdek_tracking_number' => 'Для статуса «Доставлен» должен быть сохранён трек-номер СДЭК'
-                ])->withInput();
-            }
-        }
-
-        // При переходе в cancelled из processing — автоматически ставим возврат, если было оплачено
-        if ($newShipping === 'cancelled' && $currentPayment === 'paid' && $newPayment === 'paid') {
-            $data['payment_status'] = 'refunded';
         }
 
         $order->update($data);
